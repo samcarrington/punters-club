@@ -7,11 +7,6 @@ import {
   selectNextShow,
   type TribeEvent,
 } from "../src/lib/next-show";
-import {
-  extractShowSlugsFromHtml,
-  extractViewsTokens,
-  type ViewsTokens,
-} from "../src/lib/next-show-html";
 import { readJson, writeJson } from "./lib/enrich-utils";
 
 const configPath = resolve("src/data/next-show-config.json");
@@ -35,43 +30,11 @@ const dedupeEventKey = (event: TribeEvent): string | null => {
   return null;
 };
 
-const bySlugEndpoint = (endpoint: string, slug: string): string =>
-  `${endpoint.replace(/\/$/, "")}/by-slug/${encodeURIComponent(slug)}`;
-
-const viewsV2Endpoint = (endpoint: string): string => {
+const bySlugEndpoint = (endpoint: string, slug: string): string => {
   const url = new URL(endpoint);
-  return new URL("/wp-json/tribe/views/v2/html", url.origin).toString();
-};
-
-const organizerPageUrl = (endpoint: string, organizerSlug: string): string => {
-  const url = new URL(endpoint);
-  return new URL(`/dj/${organizerSlug}/`, url.origin).toString();
-};
-
-const monthSeedPath = (value: Date): string => {
-  const year = value.getUTCFullYear();
-  const month = String(value.getUTCMonth() + 1).padStart(2, "0");
-  return `/shows/month/${year}-${month}/`;
-};
-
-const monthSeedPaths = (today: Date, lookaheadDays: number): string[] => {
-  const paths = new Set<string>();
-  const cursor = new Date(
-    Date.UTC(today.getUTCFullYear(), today.getUTCMonth(), 1),
-  );
-  const horizon = new Date(
-    today.getTime() + lookaheadDays * 24 * 60 * 60 * 1000,
-  );
-  const horizonMonth = new Date(
-    Date.UTC(horizon.getUTCFullYear(), horizon.getUTCMonth(), 1),
-  );
-
-  while (cursor <= horizonMonth) {
-    paths.add(monthSeedPath(cursor));
-    cursor.setUTCMonth(cursor.getUTCMonth() + 1);
-  }
-
-  return [...paths];
+  url.pathname = `${url.pathname.replace(/\/$/, "")}/by-slug/${encodeURIComponent(slug)}`;
+  url.search = "";
+  return url.toString();
 };
 
 const isTribeEvent = (value: unknown): value is TribeEvent =>
@@ -90,95 +53,6 @@ const bySlugResponseToEvent = (body: unknown): TribeEvent | undefined => {
   return isTribeEvent(body) ? body : undefined;
 };
 
-const fetchText = async (url: string): Promise<string | null> => {
-  const response = await fetch(url, { headers: requestHeaders });
-  if (!response.ok) {
-    return null;
-  }
-
-  return response.text();
-};
-
-const discoverOrganizerSlugsFromViews = async (
-  config: NextShowConfig,
-  today: Date,
-): Promise<Set<string>> => {
-  const discovered = new Set<string>();
-  const organizerSlugs = config.organizerSlugs ?? [];
-  if (organizerSlugs.length === 0) {
-    return discovered;
-  }
-
-  let tokens: ViewsTokens | null = null;
-  for (const organizerSlug of organizerSlugs) {
-    const html = await fetchText(
-      organizerPageUrl(config.endpoint, organizerSlug),
-    );
-    if (!html) {
-      console.warn(
-        `[next-show] organizer seed fetch skipped for "${organizerSlug}" when extracting TEC tokens.`,
-      );
-      continue;
-    }
-
-    tokens = extractViewsTokens(html);
-    if (tokens) {
-      break;
-    }
-  }
-
-  if (!tokens) {
-    return discovered;
-  }
-
-  for (const monthPath of monthSeedPaths(today, config.lookaheadDays)) {
-    const url = new URL(viewsV2Endpoint(config.endpoint));
-    url.searchParams.set("u", monthPath);
-    url.searchParams.set("smu", "true");
-    url.searchParams.set("tvn1", tokens.tvn1);
-    url.searchParams.set("tvn2", tokens.tvn2);
-
-    const response = await fetch(url, { headers: requestHeaders });
-    if (!response.ok) {
-      console.warn(
-        `[next-show] views-v2 discovery skipped for "${monthPath}": HTTP ${response.status}`,
-      );
-      continue;
-    }
-
-    const body = (await response.json()) as { html?: string };
-    for (const slug of extractShowSlugsFromHtml(body.html ?? "")) {
-      discovered.add(slug);
-    }
-  }
-
-  return discovered;
-};
-
-const discoverOrganizerSlugsFromPages = async (
-  config: NextShowConfig,
-): Promise<Set<string>> => {
-  const discovered = new Set<string>();
-
-  for (const organizerSlug of config.organizerSlugs ?? []) {
-    const html = await fetchText(
-      organizerPageUrl(config.endpoint, organizerSlug),
-    );
-    if (!html) {
-      console.warn(
-        `[next-show] organizer discovery skipped for "${organizerSlug}": page unavailable.`,
-      );
-      continue;
-    }
-
-    for (const slug of extractShowSlugsFromHtml(html)) {
-      discovered.add(slug);
-    }
-  }
-
-  return discovered;
-};
-
 const fetchEvents = async (config: NextShowConfig): Promise<TribeEvent[]> => {
   const today = new Date();
   const start = isoDate(today);
@@ -188,37 +62,52 @@ const fetchEvents = async (config: NextShowConfig): Promise<TribeEvent[]> => {
   const events: TribeEvent[] = [];
   const maxPages = 5;
 
-  for (let page = 1; page <= maxPages; page++) {
-    const url = `${config.endpoint}?start_date=${start}&end_date=${end}&per_page=50&page=${page}`;
-    const response = await fetch(url, { headers: requestHeaders });
+  const collectionFilters: Array<{ label: string; organizerId?: number }> = [
+    { label: "calendar" },
+    ...Object.entries(config.organizerIds ?? {}).map(
+      ([label, organizerId]) => ({
+        label,
+        organizerId,
+      }),
+    ),
+  ];
 
-    if (!response.ok) {
-      throw new Error(`HTTP ${response.status}`);
+  for (const filter of collectionFilters) {
+    for (let page = 1; page <= maxPages; page++) {
+      const url = new URL(config.endpoint);
+      url.searchParams.set("start_date", start);
+      url.searchParams.set("end_date", end);
+      url.searchParams.set("per_page", "50");
+      url.searchParams.set("page", String(page));
+      if (filter.organizerId) {
+        url.searchParams.set("organizer", String(filter.organizerId));
+      }
+
+      const response = await fetch(url, { headers: requestHeaders });
+      if (!response.ok) {
+        throw new Error(
+          `HTTP ${response.status} for ${filter.label} collection query`,
+        );
+      }
+
+      const body = (await response.json()) as {
+        events?: TribeEvent[];
+        total_pages?: number;
+      };
+      events.push(...(body.events ?? []));
+
+      if (!body.total_pages || page >= body.total_pages) {
+        break;
+      }
     }
-
-    const body = (await response.json()) as {
-      events?: TribeEvent[];
-      total_pages?: number;
-    };
-
-    events.push(...(body.events ?? []));
-
-    if (!body.total_pages || page >= body.total_pages) {
-      break;
-    }
-  }
-
-  let organizerDiscoveredSlugs = await discoverOrganizerSlugsFromViews(
-    config,
-    today,
-  );
-  if (organizerDiscoveredSlugs.size === 0) {
-    organizerDiscoveredSlugs = await discoverOrganizerSlugsFromPages(config);
   }
 
   const supplementalSlugs = new Set<string>([
-    ...config.guestAppearances.map((guest) => guest.slug),
-    ...organizerDiscoveredSlugs,
+    ...config.guestAppearances
+      .filter(
+        (guest) => !guest.date || (guest.date >= start && guest.date <= end),
+      )
+      .map((guest) => guest.slug),
     ...(config.knownEventSlugs ?? []),
   ]);
 

@@ -16,6 +16,7 @@ export type TribeEvent = {
   description?: string;
   excerpt?: string;
   image?: { url?: string } | string | false | null;
+  organizer?: Array<{ id?: number; slug?: string }>;
 };
 
 export type GuestAppearance = { slug: string; date?: string };
@@ -24,6 +25,7 @@ export type NextShowConfig = {
   endpoint: string;
   titlePatterns: string[];
   knownEventSlugs?: string[];
+  organizerIds?: Record<string, number>;
   organizerSlugs?: string[];
   guestAppearances: GuestAppearance[];
   lookaheadDays: number;
@@ -188,11 +190,26 @@ export const selectNextShow = (
 ): { result: NextShowResult; warnings: string[] } => {
   const warnings: string[] = [];
   const candidates: NextShow[] = [];
+  const organizerIds = config.organizerIds ?? {};
 
   for (const event of events) {
     if (!matchesTitle(event.title, config.titlePatterns)) continue;
 
     const show = normalizeEvent(event, "title");
+    if (show) candidates.push(show);
+  }
+
+  for (const event of events) {
+    if (matchesTitle(event.title, config.titlePatterns)) continue;
+
+    const organizerMatch = event.organizer?.some((organizer) =>
+      Object.entries(organizerIds).some(
+        ([slug, id]) => organizer.id === id && organizer.slug === slug,
+      ),
+    );
+    if (!organizerMatch) continue;
+
+    const show = normalizeEvent(event, "guest");
     if (show) candidates.push(show);
   }
 

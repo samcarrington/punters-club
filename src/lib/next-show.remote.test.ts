@@ -25,8 +25,12 @@ const withTimeout = async <T>(
   }
 };
 
-const bySlugEndpoint = (endpoint: string, slug: string): string =>
-  `${endpoint.replace(/\/$/, "")}/by-slug/${encodeURIComponent(slug)}`;
+const bySlugEndpoint = (endpoint: string, slug: string): string => {
+  const url = new URL(endpoint);
+  url.pathname = `${url.pathname.replace(/\/$/, "")}/by-slug/${encodeURIComponent(slug)}`;
+  url.search = "";
+  return url.toString();
+};
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>
   !!value && typeof value === "object";
@@ -77,9 +81,60 @@ describeRemote("Radio Waters next-show remote endpoint", () => {
     }
   });
 
+  it("returns events linked to each configured organizer identity", async () => {
+    for (const [slug, organizerId] of Object.entries(
+      remoteConfig.organizerIds ?? {},
+    )) {
+      const now = new Date();
+      const url = new URL(remoteConfig.endpoint);
+      url.searchParams.set("start_date", now.toISOString().slice(0, 10));
+      url.searchParams.set(
+        "end_date",
+        new Date(
+          now.getTime() + remoteConfig.lookaheadDays * 24 * 60 * 60 * 1000,
+        )
+          .toISOString()
+          .slice(0, 10),
+      );
+      url.searchParams.set("organizer", String(organizerId));
+      url.searchParams.set("per_page", "50");
+      url.searchParams.set("page", "1");
+
+      const response = await withTimeout((signal) =>
+        fetch(url, { headers: requestHeaders, signal }),
+      );
+      expect(response.ok, `${url.toString()} HTTP ${response.status}`).toBe(
+        true,
+      );
+
+      const body = (await response.json()) as { events?: TribeEvent[] };
+      expect(Array.isArray(body.events), `${slug} events array`).toBe(true);
+      for (const event of body.events ?? []) {
+        expect(
+          event.organizer?.some(
+            (organizer) =>
+              organizer.id === organizerId && organizer.slug === slug,
+          ),
+          `${event.slug} missing organizer ${slug} (${organizerId})`,
+        ).toBe(true);
+      }
+    }
+  });
+
   it("returns valid event data for configured supplemental by-slug lookups", async () => {
+    const now = new Date();
+    const start = now.toISOString().slice(0, 10);
+    const end = new Date(
+      now.getTime() + remoteConfig.lookaheadDays * 24 * 60 * 60 * 1000,
+    )
+      .toISOString()
+      .slice(0, 10);
     const supplementalSlugs = [
-      ...remoteConfig.guestAppearances.map((guest) => guest.slug),
+      ...remoteConfig.guestAppearances
+        .filter(
+          (guest) => !guest.date || (guest.date >= start && guest.date <= end),
+        )
+        .map((guest) => guest.slug),
       ...(remoteConfig.knownEventSlugs ?? []),
     ];
     expect(supplementalSlugs.length).toBeGreaterThan(0);
