@@ -49,6 +49,37 @@ const guestAug29 = {
   utc_start_date: "2026-08-29 18:00:00",
 };
 
+const awamuDay3 = {
+  title: "Awamu Make Mine a Double – Big Give Day 3",
+  slug: "awamu-make-mine-a-double-big-give-day-3",
+  url: "https://www.radiowaters.co.uk/show/awamu-make-mine-a-double-big-give-day-3/",
+  start_date: "2026-12-06 09:30:00",
+  end_date: "2026-12-07 00:00:00",
+  timezone: "Europe/London",
+  utc_start_date: "2026-12-06 09:30:00",
+  utc_end_date: "2026-12-07 00:00:00",
+  description: "<p>Big Give fundraising broadcast.</p>",
+  organizer: [
+    { id: 70554, slug: "gwawr" },
+    { id: 71565, slug: "kelsurprise" },
+  ],
+};
+
+const decemberGuest = {
+  title: "Get On It with Punters",
+  slug: "get-on-it-with-rach-2-2-2-3-3",
+  url: "https://www.radiowaters.co.uk/show/get-on-it-with-rach-2-2-2-3-3/",
+  start_date: "2026-12-11 19:00:00",
+  end_date: "2026-12-11 23:00:00",
+  timezone: "Europe/London",
+  utc_start_date: "2026-12-11 19:00:00",
+  utc_end_date: "2026-12-11 23:00:00",
+  organizer: [
+    { id: 62563, slug: "rach" },
+    { id: 65196, slug: "kieran" },
+  ],
+};
+
 describe("decodeEntities", () => {
   it("decodes numeric decimal entities (curly apostrophe, en dash)", () => {
     expect(decodeEntities("The Punters&#8217; Club &#8211; Summer")).toBe(
@@ -163,6 +194,55 @@ describe("normalizeEvent", () => {
 
 describe("selectNextShow", () => {
   const now = new Date("2026-07-02T00:00:00Z");
+
+  it("selects an organizer-linked show before a later dated guest override", () => {
+    const decemberConfig = {
+      ...config,
+      organizerIds: { gwawr: 70554, kelsurprise: 71565 },
+      organizerSlugs: ["gwawr", "kelsurprise"],
+      guestAppearances: [
+        {
+          slug: "get-on-it-with-rach-2-2-2-3-3",
+          date: "2026-12-11",
+        },
+      ],
+    };
+    const { result } = selectNextShow(
+      [decemberGuest, awamuDay3],
+      decemberConfig,
+      new Date("2026-11-30T00:00:00Z"),
+    );
+
+    expect(result.status).toBe(NEXT_SHOW.upcomingStatus);
+    if (result.status !== NEXT_SHOW.upcomingStatus) {
+      throw new Error("expected upcoming");
+    }
+    expect(result.show.url).toBe(awamuDay3.url);
+    expect(result.show.startsAtUtc).toBe("2026-12-06T09:30:00.000Z");
+    expect(result.show.matchedBy).toBe("guest");
+  });
+
+  it("requires both organizer ID and slug to identify a linked show", () => {
+    const renamedOrganizerEvent = {
+      ...awamuDay3,
+      organizer: [{ id: 70554, slug: "renamed-gwawr" }],
+    };
+    const organizerConfig = {
+      ...config,
+      organizerIds: { gwawr: 70554 },
+      guestAppearances: [],
+    };
+    const { result } = selectNextShow(
+      [renamedOrganizerEvent],
+      organizerConfig,
+      new Date("2026-11-30T00:00:00Z"),
+    );
+
+    expect(result).toEqual({
+      status: NEXT_SHOW.noneStatus,
+      source: NEXT_SHOW.source,
+    });
+  });
 
   it("picks the soonest qualifying show (guest before later named)", () => {
     const { result } = selectNextShow(
