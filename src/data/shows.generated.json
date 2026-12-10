@@ -4746,7 +4746,7 @@
     "slug": "gwawr-kelsurprise-the-punters-club-fireworks-and-sparkles-14-nov",
     "publishedAt": "2026-11-14T21:24:40Z",
     "durationSeconds": 7316,
-    "playCount": 25,
+    "playCount": 27,
     "favoriteCount": 2,
     "commentCount": 1,
     "tags": [
@@ -4779,6 +4779,127 @@
       "1024wx1024h": "https://thumbnailer.mixcloud.com/unsafe/1024x1024/extaudio/5/4/9/2/ffc2-9160-4a8d-892d-09a51e7d8f25"
     },
     "artwork": "https://thumbnailer.mixcloud.com/unsafe/300x300/extaudio/5/4/9/2/ffc2-9160-4a8d-892d-09a51e7d8f25",
+    "user": {
+      "key": "/radiowaters/",
+      "url": "https://www.mixcloud.com/radiowaters/",
+      "name": "Radio Waters",
+      "username": "radiowaters",
+      "pictures": {
+        "small": "https://thumbnailer.mixcloud.com/unsafe/25x25/profile/b/8/7/4/dd5c-b703-4001-956d-4a11d9d2c58c",
+        "thumbnail": "https://thumbnailer.mixcloud.com/unsafe/50x50/profile/b/8/7/4/dd5c-b703-4001-956d-4a11d9d2c58c",
+        "medium_mobile": "https://thumbnailer.mixcloud.com/unsafe/80x80/profile/b/8/7/4/dd5c-b703-4001-956d-4a11d9d2c58c",
+        "medium": "https://thumbnailer.mixcloud.com/unsafe/100x100/profile/b/8/7/4/dd5c-b703-4001-956d-4a11d9d2c58c",
+        "large": "https://thumbnailer.mixcloud.com/unsafe/300x300/profile/b/8/7/4/dd5c-b703-4001-956d-4a11d9d2c58c",
+        "320wx320h": "https://thumbnailer.mixcloud.com/unsafe/320x320/profile/b/8/7/4/dd5c-b703-4001-956d-4a11d9d2c58c",
+        "extra_large": "https://thumbnailer.mixcloud.com/unsafe/600x600/profile/b/8/7/4/dd5c-b703-4001-956d-4a11d9d2c58c",
+        "640wx640h": "https://thumbnailer.mixcloud.com/unsafe/640x640/profile/b/8/7/4/dd5c-b703-4001-956d-4a11d9d2c58c"
+      }
+    }
+  },
+  {
+    "title": "Awamu Make Mine a Double 2026 - Hour 2",
+    "url": "https://www.mixcloud.com/radiowaters/kelsurprise-awamu-make-mine-a-double-punters-club-hour-2/",
+    "localDescription": "Kelsurprise mixes a storm up for the second hour of our show, raising matched funds for Girls in Kampala to supply school places and equipment.",
+    "tracklist": [
+      {
+        "position": 1,
+        "artist": "Dan Shake",
+        "title": "Buy Yourself friends"
+      },
+      {
+        "position": 2,
+        "artist": "Moses Boyd, SHANTÉH",
+        "title": "More To Life"
+      },
+      {
+        "position": 3,
+        "artist": "Barry Can’t Swim",
+        "title": "Sunsleeper"
+      },
+      {
+        "position": 4,
+        "artist": "Rick Wade",
+        "title": "Can't You See"
+      },
+      {
+        "position": 5,
+        "artist": "Borrowed Identity, Mechanical Soul Brother",
+        "title": "Groove On"
+      },
+      {
+        "position": 6,
+        "artist": "Sweely",
+        "title": "All the Reasons"
+      },
+      {
+        "position": 7,
+        "artist": "Baloji",
+        "title": "Spoiler"
+      },
+      {
+        "position": 8,
+        "artist": "Overmono",
+        "title": "Good Lies"
+      },
+      {
+        "position": 9,
+        "artist": "Fred again..",
+        "title": "you're a star"
+      },
+      {
+        "position": 10,
+        "artist": "George FitzGerald",
+        "title": "Hold"
+      },
+      {
+        "position": 11,
+        "artist": "Hidden Spheres",
+        "title": "Waiting"
+      },
+      {
+        "position": 12,
+        "artist": "Four Tet",
+        "title": "Into Dust (Still Falling)"
+      },
+      {
+        "position": 13,
+        "artist": "Bicep",
+        "title": "Opal (Four Tet Remix)"
+      }
+    ],
+    "description": "Kelsurprise mixes a storm up for the second hour of our show, raising matched funds for Girls in Kampala to supply school places and equipment.",
+    "key": "/radiowaters/kelsurprise-awamu-make-mine-a-double-punters-club-hour-2/",
+    "slug": "kelsurprise-awamu-make-mine-a-double-punters-club-hour-2",
+    "publishedAt": "2026-12-10T11:10:57Z",
+    "durationSeconds": 3535,
+    "playCount": 0,
+    "favoriteCount": 0,
+    "commentCount": 0,
+    "tags": [
+      {
+        "name": "House",
+        "url": "https://www.mixcloud.com/genres/house/",
+        "key": "/genres/house/"
+      },
+      {
+        "name": "Nu-disco",
+        "url": "https://www.mixcloud.com/genres/nu-disco/",
+        "key": "/genres/nu-disco/"
+      }
+    ],
+    "pictures": {
+      "small": "https://thumbnailer.mixcloud.com/unsafe/25x25/extaudio/0/1/c/3/20fb-f197-4452-95b0-2eb12adfa7b3",
+      "thumbnail": "https://thumbnailer.mixcloud.com/unsafe/50x50/extaudio/0/1/c/3/20fb-f197-4452-95b0-2eb12adfa7b3",
+      "medium_mobile": "https://thumbnailer.mixcloud.com/unsafe/80x80/extaudio/0/1/c/3/20fb-f197-4452-95b0-2eb12adfa7b3",
+      "medium": "https://thumbnailer.mixcloud.com/unsafe/100x100/extaudio/0/1/c/3/20fb-f197-4452-95b0-2eb12adfa7b3",
+      "large": "https://thumbnailer.mixcloud.com/unsafe/300x300/extaudio/0/1/c/3/20fb-f197-4452-95b0-2eb12adfa7b3",
+      "320wx320h": "https://thumbnailer.mixcloud.com/unsafe/320x320/extaudio/0/1/c/3/20fb-f197-4452-95b0-2eb12adfa7b3",
+      "extra_large": "https://thumbnailer.mixcloud.com/unsafe/600x600/extaudio/0/1/c/3/20fb-f197-4452-95b0-2eb12adfa7b3",
+      "640wx640h": "https://thumbnailer.mixcloud.com/unsafe/640x640/extaudio/0/1/c/3/20fb-f197-4452-95b0-2eb12adfa7b3",
+      "768wx768h": "https://thumbnailer.mixcloud.com/unsafe/768x768/extaudio/0/1/c/3/20fb-f197-4452-95b0-2eb12adfa7b3",
+      "1024wx1024h": "https://thumbnailer.mixcloud.com/unsafe/1024x1024/extaudio/0/1/c/3/20fb-f197-4452-95b0-2eb12adfa7b3"
+    },
+    "artwork": "https://thumbnailer.mixcloud.com/unsafe/300x300/extaudio/0/1/c/3/20fb-f197-4452-95b0-2eb12adfa7b3",
     "user": {
       "key": "/radiowaters/",
       "url": "https://www.mixcloud.com/radiowaters/",
