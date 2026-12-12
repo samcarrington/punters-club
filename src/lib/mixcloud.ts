@@ -94,7 +94,10 @@ export const normalizeShow: Normalizer<
       source.description ??
       (show.description as string | undefined),
     key: typeof show.key === "string" ? show.key : undefined,
-    slug: typeof show.slug === "string" ? show.slug : undefined,
+    slug:
+      typeof show.slug === "string"
+        ? show.slug
+        : source.url.split("/").filter(Boolean).at(-1),
     publishedAt:
       typeof show.published_time === "string"
         ? show.published_time
