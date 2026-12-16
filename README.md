@@ -23,7 +23,19 @@ pnpm run preview   # preview the built static site
 pnpm run lint      # check formatting, lint rules, and import order (Biome)
 pnpm run lint:fix  # apply safe fixes for the above
 pnpm run typecheck # tsc --noEmit
+pnpm run test      # Vitest, including hero animation lifecycle tests
 ```
+
+For the homepage hero's keyboard, motion, fallback and rendering checks:
+
+```sh
+pnpm exec playwright install chromium # once per Playwright version
+pnpm run test:hero                    # builds and serves the site locally
+```
+
+The visual baseline contains only the shader, not changing show data. After
+an intentional lighting change, review the image diff before running
+`pnpm run test:hero --update-snapshots` and committing the new baseline.
 
 Verify the built homepage's structured data after building:
 

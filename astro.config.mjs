@@ -18,6 +18,7 @@ export default defineConfig({
       include: {
         gridicons: ["external"],
         lucide: ["cookie", "menu", "search", "x"],
+        ph: ["disco-ball"],
       },
     }),
   ],

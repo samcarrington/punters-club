@@ -1,8 +1,10 @@
 ---
+import { Icon } from "astro-icon/components";
 import NextShow from "../components/NextShow.astro";
 import { SITE } from "../lib/constants";
 ---
 <section class="hero marquee-hero" aria-labelledby="hero-title">
+  <canvas class="hero-lights" width="960" height="440" aria-hidden="true" hidden></canvas>
   <div class="hero-content">
     <p class="hero-kicker" style="display: none">
       Disco and House to modern electronic on Radio Waters
@@ -16,9 +18,79 @@ import { SITE } from "../lib/constants";
     <div class="hero-actions">
       <a class="btn btn-primary" href={SITE.latestShowHash}>Play latest show</a>
       <a class="btn btn-secondary" href={SITE.showsPath}>Browse archive</a>
+      <button class="lights-toggle" type="button" aria-label="Pause lights" title="Pause lights" hidden>
+        <Icon name="ph:disco-ball" width="28" height="28" aria-hidden="true" />
+      </button>
     </div>
   </div>
   <aside class="hero-next-show-rail" aria-label="Next show">
     <NextShow />
   </aside>
 </section>
+
+<style>
+  .marquee-hero {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .hero-lights {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: inherit;
+    pointer-events: none;
+    z-index: -1;
+  }
+
+  .lights-toggle {
+    position: absolute;
+    top: 8px;
+    right: var(--space-sm);
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--color-accent);
+    line-height: 0;
+    cursor: pointer;
+  }
+
+  .lights-toggle[data-paused] {
+    color: var(--color-ink-muted);
+  }
+
+  .lights-toggle:hover,
+  .lights-toggle:focus-visible {
+    color: var(--color-ink);
+    background: var(--color-paper-3);
+  }
+
+  .lights-toggle:focus-visible {
+    outline: var(--rule-thick) solid var(--color-focus);
+  }
+
+  @media (width < 920px) {
+    .marquee-hero:has(.lights-toggle:not([hidden])) {
+      padding-top: var(--space-3xl);
+    }
+  }
+
+  @media (min-width: 920px) {
+    .lights-toggle {
+      right: auto;
+      left: var(--space-sm);
+    }
+  }
+</style>
+
+<script>
+  import { initHeroLights } from "../lib/hero-lights";
+
+  const canvas = document.querySelector<HTMLCanvasElement>(".hero-lights");
+  const toggle = document.querySelector<HTMLButtonElement>(".lights-toggle");
+  if (canvas && toggle) initHeroLights(canvas, toggle);
+</script>
