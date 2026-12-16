@@ -3,6 +3,7 @@ import NextShow from "../components/NextShow.astro";
 import { SITE } from "../lib/constants";
 ---
 <section class="hero marquee-hero" aria-labelledby="hero-title">
+  <canvas class="hero-lights" width="960" height="440" aria-hidden="true" hidden></canvas>
   <div class="hero-content">
     <p class="hero-kicker" style="display: none">
       Disco and House to modern electronic on Radio Waters
@@ -16,9 +17,48 @@ import { SITE } from "../lib/constants";
     <div class="hero-actions">
       <a class="btn btn-primary" href={SITE.latestShowHash}>Play latest show</a>
       <a class="btn btn-secondary" href={SITE.showsPath}>Browse archive</a>
+      <button class="lights-toggle" type="button" hidden>Pause lights</button>
     </div>
   </div>
   <aside class="hero-next-show-rail" aria-label="Next show">
     <NextShow />
   </aside>
 </section>
+
+<style>
+  .marquee-hero {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .hero-lights {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: inherit;
+    pointer-events: none;
+    z-index: -1;
+  }
+
+  .lights-toggle {
+    min-height: 44px;
+    padding: 0 var(--space-sm);
+    border: none;
+    background: transparent;
+    color: var(--color-ink);
+    font: inherit;
+    font-size: var(--text-xs);
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+    cursor: pointer;
+  }
+</style>
+
+<script>
+  import { initHeroLights } from "../lib/hero-lights";
+
+  const canvas = document.querySelector<HTMLCanvasElement>(".hero-lights");
+  const toggle = document.querySelector<HTMLButtonElement>(".lights-toggle");
+  if (canvas && toggle) initHeroLights(canvas, toggle);
+</script>
