@@ -26,6 +26,7 @@
     "@biomejs/biome": "2.6.11",
     "@iconify-json/gridicons": "1.2.5",
     "@iconify-json/lucide": "1.2.167",
+    "@iconify-json/ph": "1.2.2",
     "@playwright/test": "1.66.0",
     "@vitest/coverage-v8": "5.1.2",
     "astro": "7.5.2",

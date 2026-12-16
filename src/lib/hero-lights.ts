@@ -148,7 +148,9 @@ export function initHeroLights(
 
   toggle.addEventListener("click", () => {
     paused = !paused;
-    toggle.textContent = paused ? "Resume lights" : "Pause lights";
+    toggle.ariaLabel = paused ? "Resume lights" : "Pause lights";
+    toggle.title = toggle.ariaLabel;
+    toggle.toggleAttribute("data-paused", paused);
     sync();
   });
   canvas.addEventListener("webglcontextlost", () => {
