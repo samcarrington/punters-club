@@ -14,9 +14,13 @@ Write like a mate who's just put a record on and wants you to stick around for t
 3. Find one connection worth sharing. Does a bassline keep the same loose swing as disco gives way to house? Does the pace hold steady while the mood darkens? Follow the actual shape, even if it doubles back or barely shifts gear.
 4. Use records you know to describe relative pace, mood and genre. The list isn't audio: don't invent BPMs, blends, crowd reactions or the presenters' intentions. If you can't find a reliable thread, ask for a listening note.
 
+## Ask the user for a note
+
+Something to describe the occasion, the mood, or a highlight to carry into the description.
+
 ## Write the copy
 
-Return **one plain paragraph of 35–55 words per show**, in chat only. No file edits, headings, preamble or analysis. For several shows, keep the requested order and separate paragraphs with a blank line.
+Return **one plain paragraph of 35–55 words per show**, in chat only. No file edits, headings, preamble or analysis. For several shows, keep the requested order and separate paragraphs with a blank line. Evolve from the user's given note if they give one, otherwise just use your analysis of the tracklist to guide the description.
 
 Use conversational British English, a little wit and specific sounds. Build the paragraph around what changes or holds together: bass weight, rhythmic swing, texture, vocals, mood or energy. Let the records inform those descriptions rather than using artist/title mentions as narrative stepping stones.
 
