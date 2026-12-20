@@ -469,7 +469,7 @@
     "slug": "punters-club-easter-weekend-on-radio-waters",
     "publishedAt": "2025-04-19T20:15:12Z",
     "durationSeconds": 7308,
-    "playCount": 24,
+    "playCount": 25,
     "favoriteCount": 1,
     "commentCount": 0,
     "tags": [
@@ -3015,7 +3015,7 @@
     "slug": "the-punters-club-spring-forward",
     "publishedAt": "2026-03-28T21:22:24Z",
     "durationSeconds": 7256,
-    "playCount": 20,
+    "playCount": 21,
     "favoriteCount": 1,
     "commentCount": 1,
     "tags": [
@@ -3235,7 +3235,7 @@
     "slug": "the-punters-club-25th-april-2026",
     "publishedAt": "2026-04-25T20:28:49Z",
     "durationSeconds": 7567,
-    "playCount": 37,
+    "playCount": 38,
     "favoriteCount": 1,
     "commentCount": 1,
     "tags": [
@@ -3888,7 +3888,7 @@
     "publishedAt": "2026-07-04T21:23:28Z",
     "durationSeconds": 10090,
     "playCount": 29,
-    "favoriteCount": 0,
+    "favoriteCount": 2,
     "commentCount": 0,
     "tags": [
       {
@@ -4324,7 +4324,7 @@
     "slug": "gwawr-kelsurprise-the-punters-back-to-school-special-5-sep",
     "publishedAt": "2026-09-05T20:25:10Z",
     "durationSeconds": 7280,
-    "playCount": 21,
+    "playCount": 23,
     "favoriteCount": 1,
     "commentCount": 0,
     "tags": [
@@ -4525,7 +4525,7 @@
     "slug": "gwawr-kelsurprise-the-punters-club-mumsaid-big-give-9-oct",
     "publishedAt": "2026-10-10T14:35:16Z",
     "durationSeconds": 7559,
-    "playCount": 10,
+    "playCount": 11,
     "favoriteCount": 1,
     "commentCount": 0,
     "tags": [
@@ -4746,7 +4746,7 @@
     "slug": "gwawr-kelsurprise-the-punters-club-fireworks-and-sparkles-14-nov",
     "publishedAt": "2026-11-14T21:24:40Z",
     "durationSeconds": 7316,
-    "playCount": 27,
+    "playCount": 28,
     "favoriteCount": 2,
     "commentCount": 1,
     "tags": [
@@ -4872,7 +4872,7 @@
     "slug": "kelsurprise-awamu-make-mine-a-double-punters-club-hour-2",
     "publishedAt": "2026-12-10T11:10:57Z",
     "durationSeconds": 3535,
-    "playCount": 9,
+    "playCount": 15,
     "favoriteCount": 1,
     "commentCount": 0,
     "tags": [
@@ -4900,6 +4900,152 @@
       "1024wx1024h": "https://thumbnailer.mixcloud.com/unsafe/1024x1024/extaudio/0/1/c/3/20fb-f197-4452-95b0-2eb12adfa7b3"
     },
     "artwork": "https://thumbnailer.mixcloud.com/unsafe/300x300/extaudio/0/1/c/3/20fb-f197-4452-95b0-2eb12adfa7b3",
+    "user": {
+      "key": "/radiowaters/",
+      "url": "https://www.mixcloud.com/radiowaters/",
+      "name": "Radio Waters",
+      "username": "radiowaters",
+      "pictures": {
+        "small": "https://thumbnailer.mixcloud.com/unsafe/25x25/profile/b/8/7/4/dd5c-b703-4001-956d-4a11d9d2c58c",
+        "thumbnail": "https://thumbnailer.mixcloud.com/unsafe/50x50/profile/b/8/7/4/dd5c-b703-4001-956d-4a11d9d2c58c",
+        "medium_mobile": "https://thumbnailer.mixcloud.com/unsafe/80x80/profile/b/8/7/4/dd5c-b703-4001-956d-4a11d9d2c58c",
+        "medium": "https://thumbnailer.mixcloud.com/unsafe/100x100/profile/b/8/7/4/dd5c-b703-4001-956d-4a11d9d2c58c",
+        "large": "https://thumbnailer.mixcloud.com/unsafe/300x300/profile/b/8/7/4/dd5c-b703-4001-956d-4a11d9d2c58c",
+        "320wx320h": "https://thumbnailer.mixcloud.com/unsafe/320x320/profile/b/8/7/4/dd5c-b703-4001-956d-4a11d9d2c58c",
+        "extra_large": "https://thumbnailer.mixcloud.com/unsafe/600x600/profile/b/8/7/4/dd5c-b703-4001-956d-4a11d9d2c58c",
+        "640wx640h": "https://thumbnailer.mixcloud.com/unsafe/640x640/profile/b/8/7/4/dd5c-b703-4001-956d-4a11d9d2c58c"
+      }
+    }
+  },
+  {
+    "title": "Awamu Make Mine a Double 2026 - Hour 1",
+    "url": "https://www.mixcloud.com/radiowaters/gwawr-awamu-make-mine-a-double-punters-club-hour-1/",
+    "localDescription": "Re-recorded version of the broadcast show; Gwawr kicks off the two hour show, raising matched funds for Girls in Kampala to supply school places and equipment.",
+    "tracklist": [
+      {
+        "position": 1,
+        "artist": "Matthew E. White",
+        "title": "Rock & Roll Is Cold"
+      },
+      {
+        "position": 2,
+        "artist": "YACHT",
+        "title": "I Thought The Future Would Be Cooler"
+      },
+      {
+        "position": 3,
+        "artist": "Fujiya & Miyagi",
+        "title": "Serotonin Rushes"
+      },
+      {
+        "position": 4,
+        "artist": "Crazy P",
+        "title": "In My Hands (Hot Toddy Remix)"
+      },
+      {
+        "position": 5,
+        "artist": "Shinichiro Yokota",
+        "title": "Right Here! Right Now!"
+      },
+      {
+        "position": 6,
+        "artist": "Escort",
+        "title": "Cocaine Blues (Crooked Line 2)"
+      },
+      {
+        "position": 7,
+        "artist": "INXS",
+        "title": "Need You Tonight [The Reflex Revision] 2022 Update"
+      },
+      {
+        "position": 8,
+        "artist": "Swim Surreal, Zero 7",
+        "title": "Less Talk"
+      },
+      {
+        "position": 9,
+        "artist": "Hot Chip",
+        "title": "Boy From School"
+      },
+      {
+        "position": 10,
+        "artist": "Justice, Tame Impala, SZA, Grand Theft Auto VI, King Gizzard & The Lizard Wizard",
+        "title": "Flower In A Hurricane"
+      },
+      {
+        "position": 11,
+        "artist": "Justice, Michael McDonald",
+        "title": "Starting From Zero"
+      },
+      {
+        "position": 12,
+        "artist": "Etienne de Crécy",
+        "title": "Am I Wrong (Olympic Mix)"
+      },
+      {
+        "position": 13,
+        "artist": "Fish Go Deep",
+        "title": "Won By Default"
+      },
+      {
+        "position": 14,
+        "artist": "Secret Circuit",
+        "title": "Higher Heights (Hidden Fees Remix - Sweeney Edit)"
+      },
+      {
+        "position": 15,
+        "artist": "Fouk",
+        "title": "Long Way Home"
+      },
+      {
+        "position": 16,
+        "artist": "Totally Enormous Extinct Dinosaurs",
+        "title": "Garden (Jesse Rose Remix)"
+      },
+      {
+        "position": 17,
+        "artist": "Purple Disco Machine, Chromeo",
+        "title": "Heartbreaker"
+      },
+      {
+        "position": 18,
+        "artist": "Underworld",
+        "title": "Cowgirl"
+      }
+    ],
+    "description": "Re-recorded version of the broadcast show; Gwawr kicks off the two hour show, raising matched funds for Girls in Kampala to supply school places and equipment.",
+    "key": "/radiowaters/gwawr-awamu-make-mine-a-double-punters-club-hour-1/",
+    "slug": "gwawr-awamu-make-mine-a-double-punters-club-hour-1",
+    "publishedAt": "2026-12-20T15:38:53Z",
+    "durationSeconds": 3641,
+    "playCount": 0,
+    "favoriteCount": 0,
+    "commentCount": 0,
+    "tags": [
+      {
+        "name": "House",
+        "url": "https://www.mixcloud.com/genres/house/",
+        "key": "/genres/house/"
+      },
+      {
+        "name": "Electronica",
+        "url": "https://www.mixcloud.com/genres/electronica/",
+        "key": "/genres/electronica/"
+      }
+    ],
+    "pictures": {
+      "small": "https://thumbnailer.mixcloud.com/unsafe/25x25/extaudio/4/a/3/b/e7e4-b33c-4294-a157-ec91b3943443",
+      "thumbnail": "https://thumbnailer.mixcloud.com/unsafe/50x50/extaudio/4/a/3/b/e7e4-b33c-4294-a157-ec91b3943443",
+      "medium_mobile": "https://thumbnailer.mixcloud.com/unsafe/80x80/extaudio/4/a/3/b/e7e4-b33c-4294-a157-ec91b3943443",
+      "medium": "https://thumbnailer.mixcloud.com/unsafe/100x100/extaudio/4/a/3/b/e7e4-b33c-4294-a157-ec91b3943443",
+      "large": "https://thumbnailer.mixcloud.com/unsafe/300x300/extaudio/4/a/3/b/e7e4-b33c-4294-a157-ec91b3943443",
+      "320wx320h": "https://thumbnailer.mixcloud.com/unsafe/320x320/extaudio/4/a/3/b/e7e4-b33c-4294-a157-ec91b3943443",
+      "extra_large": "https://thumbnailer.mixcloud.com/unsafe/600x600/extaudio/4/a/3/b/e7e4-b33c-4294-a157-ec91b3943443",
+      "640wx640h": "https://thumbnailer.mixcloud.com/unsafe/640x640/extaudio/4/a/3/b/e7e4-b33c-4294-a157-ec91b3943443",
+      "768wx768h": "https://thumbnailer.mixcloud.com/unsafe/768x768/extaudio/4/a/3/b/e7e4-b33c-4294-a157-ec91b3943443",
+      "1024wx1024h": "https://thumbnailer.mixcloud.com/unsafe/1024x1024/extaudio/4/a/3/b/e7e4-b33c-4294-a157-ec91b3943443"
+    },
+    "artwork": "https://thumbnailer.mixcloud.com/unsafe/300x300/extaudio/4/a/3/b/e7e4-b33c-4294-a157-ec91b3943443",
     "user": {
       "key": "/radiowaters/",
       "url": "https://www.mixcloud.com/radiowaters/",
