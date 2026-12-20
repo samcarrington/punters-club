@@ -1,0 +1,11 @@
+{
+    "schema_version": 2,
+    "commit": "92d0d5220424a7d28dc48e237e6577da302a7556",
+    "indexed_at": "2026-10-13T11:37:14Z",
+    "project": "punters-club",
+    "nodes": 860,
+    "edges": 1606,
+    "original_size": 4456448,
+    "compressed_size": 456984,
+    "compression_level": 9
+}

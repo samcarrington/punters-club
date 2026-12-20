@@ -48,3 +48,6 @@ https://www.mixcloud.com/radiowaters/impromptu-punters-club-sweating-in-the-shed
 
 Gwawr & Kelsurprise - The Punters' Club (30 May)
 https://www.mixcloud.com/radiowaters/gwawr-kelsurprise-the-punters-club-30-may/
+
+Get on it with The Punters
+https://www.mixcloud.com/radiowaters/kieren-rachel-get-on-it-with-the-punters-club-11-dec/

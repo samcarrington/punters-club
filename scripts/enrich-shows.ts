@@ -31,6 +31,9 @@ const main = async () => {
               source.localDescription ??
               source.description ??
               previous.description,
+            slug:
+              previous.slug ??
+              source.url.split("/").filter(Boolean).at(-1),
             tracklist: source.tracklist,
           };
         },

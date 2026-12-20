@@ -2,4 +2,5 @@ allowBuilds:
   esbuild: true
   sharp: true
 minimumReleaseAgeExclude:
-  - '@iconify-json/lucide@1.2.162'
+  - '@iconify-json/lucide@1.2.162 || 1.2.167'
+  - astro@7.5.2
