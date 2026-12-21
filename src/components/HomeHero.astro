@@ -29,6 +29,52 @@ import { SITE } from "../lib/constants";
 </section>
 
 <style>
+  .hero {
+    display: grid;
+    gap: var(--space-2xl);
+    padding: var(--space-xl) var(--space-md);
+    border: var(--rule-thin) solid var(--color-rule);
+    border-radius: var(--radius-lg);
+    background:
+      radial-gradient(
+        circle at 8% 10%,
+        color-mix(in oklch, var(--color-accent) 35%, transparent),
+        transparent 35%
+      ),
+      radial-gradient(
+        circle at 86% 18%,
+        color-mix(in oklch, var(--color-accent-alt) 35%, transparent),
+        transparent 38%
+      ),
+      var(--color-paper-2);
+  }
+
+  .hero-kicker {
+    margin: 0 0 var(--space-sm);
+    color: var(--color-ink-muted);
+    font-size: var(--text-sm);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  .hero-copy {
+    margin: var(--space-lg) 0 0;
+    max-width: 56ch;
+    color: var(--color-ink-muted);
+    font-size: var(--text-md);
+  }
+
+  .hero-actions {
+    margin-top: var(--space-xl);
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+  }
+
+  .hero-next-show-rail {
+    min-width: 0;
+  }
+
   .marquee-hero {
     position: relative;
     isolation: isolate;
@@ -73,6 +119,16 @@ import { SITE } from "../lib/constants";
     outline: var(--rule-thick) solid var(--color-focus);
   }
 
+  @media (min-width: 769px) {
+    .hero {
+      padding: var(--space-3xl) var(--space-xl);
+    }
+
+    .hero-copy {
+      font-size: var(--text-lg);
+    }
+  }
+
   @media (width < 920px) {
     .marquee-hero:has(.lights-toggle:not([hidden])) {
       padding-top: var(--space-3xl);
@@ -80,6 +136,12 @@ import { SITE } from "../lib/constants";
   }
 
   @media (min-width: 920px) {
+    .hero {
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 320px);
+      align-items: center;
+      gap: var(--space-4xl);
+    }
+
     .lights-toggle {
       right: auto;
       left: var(--space-sm);
