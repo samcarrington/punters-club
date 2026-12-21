@@ -1,5 +1,6 @@
 ---
 import { Icon } from "astro-icon/components";
+import Button from "./Button.astro";
 ---
 
 <aside data-cookie-consent class="cookie-consent" hidden aria-live="polite" aria-label="Cookie preferences">
@@ -7,8 +8,8 @@ import { Icon } from "astro-icon/components";
     We use cookies to see what's working, and improve your experience.
   </p>
   <div>
-    <button type="button" data-cookie-consent-allow class="btn btn-primary">Allow</button>
-    <button type="button" data-cookie-consent-deny class="btn btn-secondary">Deny</button>
+    <Button data-cookie-consent-allow>Allow</Button>
+    <Button variant="secondary" data-cookie-consent-deny>Deny</Button>
   </div>
 </aside>
 

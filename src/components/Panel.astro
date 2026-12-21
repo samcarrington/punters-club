@@ -1,0 +1,48 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+type Props = HTMLAttributes<"div"> & {
+  as?: "div" | "section";
+  className?: string;
+  flush?: boolean;
+};
+
+const { as: Tag = "div", className, flush = false, ...attributes } = Astro.props;
+---
+
+<Tag {...attributes} class:list={["panel", { "panel-flush": flush }, className]}>
+  <slot />
+</Tag>
+
+<style>
+  @layer primitives {
+    .panel {
+      padding: var(--space-md);
+      border: var(--rule-thin) solid var(--color-rule);
+      border-radius: var(--radius-lg);
+      background: var(--color-paper-2);
+    }
+
+    .panel-flush {
+      background: transparent;
+      border: none;
+      padding-inline: 0;
+      padding-block: var(--space-md);
+    }
+
+    .panel :global(h2) {
+      font-size: var(--text-2xl);
+      margin-bottom: var(--space-md);
+    }
+
+    @media (min-width: 376px) {
+      .panel {
+        padding: var(--space-2xl) var(--space-xl);
+      }
+
+      .panel-flush {
+        padding-block: var(--space-xl);
+      }
+    }
+  }
+</style>

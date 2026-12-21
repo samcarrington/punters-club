@@ -122,9 +122,9 @@ Worth doing as low-risk, incremental hygiene. The return comes from fewer split,
 
 ```text
 src/styles/
-  tokens.css        # unchanged; plus overlay accent + breakpoint notes
-  base.css          # @layer reset, base: box-sizing, html/body, a, h1–h3 (sizes neutral), main
-  primitives.css    # @layer primitives: .btn*, .panel*, .band*, .sr-only, .link-external, .platform-icon
+  tokens.css        # unlayered custom properties
+  base.css          # @layer reset, base: box-sizing, reduced motion, html/body, a, h1–h3, main
+  primitives.css    # imported into @layer primitives: .btn*, .panel*, .band, .sr-only, .link-external
   index.css         # @layer order declaration + @imports above (single entry)
 src/layouts/PuntersLayout.astro   # imports styles/index.css once (pages stop importing CSS)
 src/components/*.astro             # each owns its own <style> block
@@ -148,13 +148,14 @@ If `.btn` stays a global class rather than becoming a component, it remains in `
 /* styles/index.css */
 @layer reset, base, primitives;
 @import "./tokens.css";
-@import "./base.css" layer(base);
+@import "./base.css"; /* declares reset and base layers */
 @import "./primitives.css" layer(primitives);
 ```
 
 Astro scoped component styles are **unlayered**, so they automatically override every layered global rule, whatever the specificity. This is the ordering we want: component styles win over primitives, which win over base. It also removes the need for patterns like `a:not(.btn)` and most `:where()` guards.
 
 > Caveat: once the global CSS is layered, any **remaining** unlayered global rule also beats every layer. Migrate a whole file into layers at once rather than partially.
+> Important declarations reverse layer order. Reduced-motion overrides therefore live in the first (`reset`) layer, so they also override important component declarations.
 
 ### 4.3 Conventions to adopt
 
@@ -201,7 +202,7 @@ The menu and search buttons share a global `.nav-control` primitive.
 5. **Complete — `HomeHero`:** fold the global `.hero*` rules into the existing scoped block. Keep the Playwright-tested class names.
 6. **Complete — `ShowArchive` + `GenrePill`:** extract the pill, remove the cross-component override, and keep `.has-js` behaviour component-scoped via `:global(.has-js)`.
 7. **Complete — page-level styles:** move archive index and show detail CSS into `shows/index.astro` and `shows/[slug].astro`, and extract `ArchiveIndexItem` and `Tracklist` with their own styles.
-8. **Layer the remainder:** split what's left of `global.css` into `base.css` and `primitives.css` under `@layer`, then delete `global.css`.
+8. **Complete — layer the remainder:** split the global rules into `base.css` and `primitives.css` under `@layer`, move latest-show rules to their owners, then delete `global.css`.
 
 Expected end state: about 300 lines of global CSS (tokens, base, primitives). Every other rule lives next to its markup.
 

@@ -1,6 +1,7 @@
 ---
 import HomeHero from "../components/HomeHero.astro";
 import LatestShow from "../components/LatestShow.astro";
+import Panel from "../components/Panel.astro";
 import PlaylistGrid from "../components/PlaylistGrid.astro";
 import ShowArchive from "../components/ShowArchive.astro";
 import nextShowResult from "../data/next-show.generated.json";
@@ -62,13 +63,14 @@ const nextShowStructuredData =
       {latestShow && <LatestShow show={latestShow} />}
     </div>
   </section>
-  <section id="archive" class="panel" aria-labelledby="archive-title">
+  <Panel as="section" id="archive" aria-labelledby="archive-title">
     <h2 id="archive-title">Archive shows</h2>
     <ShowArchive shows={archiveShows} />
-  </section>
-  <section
+  </Panel>
+  <Panel
+    as="section"
     id="playlists"
-    class="panel panel-flush"
+    flush
     aria-labelledby="playlist-title"
   >
     <h2 id="playlist-title">Playlists</h2>
@@ -77,10 +79,15 @@ const nextShowStructuredData =
       share what we're listening to.
     </p>
     <PlaylistGrid playlists={playlists} />
-  </section>
+  </Panel>
 </PuntersLayout>
 
 <style>
+  .panel-note {
+    margin: 0 0 var(--space-lg);
+    color: var(--color-ink-muted);
+  }
+
   .band-latest {
     padding-block: var(--space-3xl);
     background: var(--color-paper-3);

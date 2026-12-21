@@ -1,5 +1,6 @@
 ---
 import type { ShowTrackItem } from "../lib/mixcloud";
+import Panel from "./Panel.astro";
 
 interface Props {
   tracks?: ShowTrackItem[];
@@ -8,7 +9,7 @@ interface Props {
 const { tracks } = Astro.props;
 ---
 
-<div class="show-detail-tracklist panel">
+<Panel className="show-detail-tracklist">
   <h2>Tracklist</h2>
   {tracks && tracks.length > 0 ? (
     <ul class="tracklist-list">
@@ -27,7 +28,7 @@ const { tracks } = Astro.props;
       <p>No tracklist available for this show (yet). Dive in and enjoy the surprise!</p>
     </div>
   )}
-</div>
+</Panel>
 
 <style>
   .tracklist-list {

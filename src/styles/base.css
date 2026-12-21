@@ -45,7 +45,11 @@
   }
 
   a:not(.btn):hover {
-    color: color-mix(in oklch, var(--color-accent) 70%, var(--color-accent-alt));
+    color: color-mix(
+      in oklch,
+      var(--color-accent) 70%,
+      var(--color-accent-alt)
+    );
     text-decoration-color: color-mix(
       in oklch,
       var(--color-accent) 70%,

@@ -1,0 +1,81 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+type Props = {
+  variant?: "primary" | "secondary";
+} & (
+  | (HTMLAttributes<"a"> & { href: string })
+  | (HTMLAttributes<"button"> & { href?: never })
+);
+
+const { variant = "primary", href, class: className, ...attributes } = Astro.props;
+---
+
+{href !== undefined ? (
+  <a {...attributes} href={href} class:list={["btn", `btn-${variant}`, className]}>
+    <slot />
+  </a>
+) : (
+  <button {...attributes} type={attributes.type ?? "button"} class:list={["btn", `btn-${variant}`, className]}>
+    <slot />
+  </button>
+)}
+
+<style>
+  @layer reset, base, primitives;
+
+  @layer primitives {
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 2.5rem;
+      padding: 0 var(--space-lg);
+      border-radius: 999px;
+      border: var(--rule-thin) solid var(--color-rule);
+      font-weight: 600;
+      font-size: var(--text-xs);
+      text-decoration: none;
+      white-space: nowrap;
+      transition:
+        transform var(--dur-fast) var(--ease-out),
+        background-color var(--dur-mid) var(--ease-out),
+        border-color var(--dur-mid) var(--ease-out),
+        color var(--dur-fast) var(--ease-out);
+    }
+
+    .btn-primary {
+      background: var(--color-accent);
+      color: var(--color-paper);
+      border-color: color-mix(in oklch, var(--color-accent) 70%, var(--color-rule));
+    }
+
+    .btn-secondary {
+      background: var(--color-paper-3);
+      color: var(--color-ink);
+    }
+
+    .btn-primary:hover {
+      background: var(--color-accent-alt);
+    }
+
+    .btn:focus-visible {
+      outline: var(--rule-thick) solid var(--color-focus);
+      outline-offset: var(--space-2xs);
+    }
+
+    .btn[disabled] {
+      background: var(--color-paper-3);
+      color: var(--color-ink-muted);
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    @media (min-width: 415px) {
+      .btn {
+        font-size: var(--text-sm);
+        min-height: 2.75rem;
+      }
+    }
+  }
+</style>

@@ -1,6 +1,7 @@
 ---
 import { Icon } from "astro-icon/components";
 import { SITE } from "../lib/constants";
+import Button from "./Button.astro";
 import SiteSearch from "./SiteSearch.astro";
 ---
 <header class="site-header">
@@ -26,7 +27,7 @@ import SiteSearch from "./SiteSearch.astro";
         <a href={SITE.playlistsHash}>Playlists</a>
         <a href={SITE.aboutHash}>About</a>
       </div>
-      <a class="btn btn-primary" href={SITE.latestShowHash}>Listen now</a>
+      <Button href={SITE.latestShowHash}>Listen now</Button>
     </div>
   </nav>
 </header>
@@ -154,7 +155,7 @@ import SiteSearch from "./SiteSearch.astro";
     text-decoration-color: transparent;
   }
 
-  .nav-disclosure :where(.btn) {
+  .nav-disclosure :where(:global(.btn)) {
     align-self: flex-start;
   }
 
@@ -210,7 +211,7 @@ import SiteSearch from "./SiteSearch.astro";
       border-top: none;
     }
 
-    .nav-disclosure :where(.btn) {
+    .nav-disclosure :where(:global(.btn)) {
       grid-column: 4;
       grid-row: 1;
       align-self: center;
