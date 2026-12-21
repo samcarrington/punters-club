@@ -37,8 +37,8 @@ import { SITE } from "../lib/constants";
     <div class="site-search-panel">
       <header class="site-search-header">
         <div>
-          <h2 id="site-search-title">Find a track</h2>
-          <p>Search every tracklist by artist or title, to jump to a show.</p>
+          <h2 id="site-search-title" class="site-search-title">Find a track</h2>
+          <p class="site-search-intro">Search every tracklist by artist or title, to jump to a show.</p>
         </div>
         <button
           class="site-search-close"
@@ -305,7 +305,9 @@ import { SITE } from "../lib/constants";
 
         match.appearances.forEach((appearance, appearanceIndex) => {
           const showItem = document.createElement("li");
+          showItem.className = "site-search-show-item";
           const showLink = document.createElement("a");
+          showLink.className = "site-search-show-link";
           showLink.href = appearance.showPath;
           showLink.textContent = appearance.showTitle;
           showLink.addEventListener("click", () => {
@@ -541,20 +543,20 @@ import { SITE } from "../lib/constants";
     padding-bottom: var(--space-lg);
   }
 
-  .site-search-header h2,
-  .site-search-header p,
+  .site-search-title,
+  .site-search-intro,
   .site-search-hint,
   .site-search-status {
     margin: 0;
   }
 
-  .site-search-header h2 {
+  .site-search-title {
     color: var(--color-overlay-ink);
     font-size: var(--text-2xl);
     line-height: 1.1;
   }
 
-  .site-search-header p,
+  .site-search-intro,
   .site-search-hint,
   .site-search-status {
     color: var(--color-overlay-ink-muted);
@@ -582,7 +584,7 @@ import { SITE } from "../lib/constants";
   .site-search-close:focus-visible,
   .site-search-clear:focus-visible,
   .site-search-retry:focus-visible,
-  :where(.site-search-results) :global(.site-search-show-list a:focus-visible) {
+  :where(.site-search-results) :global(.site-search-show-link:focus-visible) {
     outline: var(--rule-thick) solid var(--color-focus);
     outline-offset: var(--space-2xs);
   }
@@ -709,14 +711,14 @@ import { SITE } from "../lib/constants";
     gap: var(--space-sm);
   }
 
-  :where(.site-search-results) :global(.site-search-show-list li) {
+  :where(.site-search-results) :global(.site-search-show-item) {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
     gap: var(--space-md);
     align-items: baseline;
   }
 
-  :where(.site-search-results) :global(.site-search-show-list a) {
+  :where(.site-search-results) :global(.site-search-show-link) {
     color: var(--color-overlay-accent);
     font-weight: var(--font-weight-semibold);
   }

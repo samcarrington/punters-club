@@ -13,8 +13,8 @@ const { show } = Astro.props;
 <article class="feature-card">
   <div class="feature-card-body">
     <div class="feature-card-info">
-      <h3>{show.title}</h3>
-      <p>{show.description || 'Latest Mixcloud broadcast.'}</p>
+      <h3 class="feature-card-title">{show.title}</h3>
+      <p class="feature-card-desc">{show.description || 'Latest Mixcloud broadcast.'}</p>
     </div>
     <MixcloudWidget show={show} />
     <ExternalLink href={show.url}>Open on Mixcloud</ExternalLink>
@@ -38,13 +38,13 @@ const { show } = Astro.props;
     gap: var(--space-md);
   }
 
-  .feature-card-info h3 {
+  .feature-card-title {
     font-size: var(--text-2xl);
     margin-bottom: var(--space-xs);
     color: var(--color-ink);
   }
 
-  .feature-card-info p {
+  .feature-card-desc {
     margin: 0;
     color: var(--color-ink-muted);
     font-size: var(--text-md);
