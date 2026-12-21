@@ -135,13 +135,6 @@ const jsonLd = buildShowListStructuredData(shows, { pageUrl: canonicalUrl });
     padding: 0;
   }
 
-  @media (min-width: 769px) {
-    .archive-masthead {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
-      align-items: start;
-    }
-  }
-
   .archive-toolbar {
     padding-block: var(--space-md);
     display: flex;
@@ -152,14 +145,6 @@ const jsonLd = buildShowListStructuredData(shows, { pageUrl: canonicalUrl });
     border-bottom: var(--rule-thin) solid var(--color-rule);
     background: color-mix(in oklch, var(--color-paper) 95%, transparent);
     backdrop-filter: blur(12px) saturate(140%);
-  }
-
-  @media (min-width: 769px) {
-    .archive-toolbar {
-      position: sticky;
-      top: calc(var(--space-md) + 4rem);
-      z-index: 9;
-    }
   }
 
   .archive-count {
@@ -223,5 +208,18 @@ const jsonLd = buildShowListStructuredData(shows, { pageUrl: canonicalUrl });
   .archive-index-list {
     display: flex;
     flex-direction: column;
+  }
+
+  @media (min-width: 769px) {
+    .archive-masthead {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+      align-items: start;
+    }
+
+    .archive-toolbar {
+      position: sticky;
+      top: calc(var(--space-md) + 4rem);
+      z-index: 9;
+    }
   }
 </style>

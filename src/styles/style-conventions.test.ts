@@ -74,3 +74,16 @@ describe("cascade layer order", () => {
     }
   });
 });
+
+describe("responsive styles", () => {
+  it("are written mobile-first with min-width media queries", async () => {
+    for (const file of await sourceFiles(srcDir)) {
+      const source = await readFile(file, "utf8");
+      for (const [query] of source.matchAll(/@media[^{]*\{/g)) {
+        expect(query, path.relative(srcDir, file)).not.toMatch(
+          /max-width|width\s*<|<\s*width/,
+        );
+      }
+    }
+  });
+});

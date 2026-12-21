@@ -91,6 +91,11 @@ import Button from "./Button.astro";
     z-index: -1;
   }
 
+  /* Reserve room above the copy for the lights toggle; from 769px the hero padding already does. */
+  .marquee-hero:has(.lights-toggle:not([hidden])) {
+    padding-top: var(--space-3xl);
+  }
+
   .lights-toggle {
     position: absolute;
     top: 8px;
@@ -127,12 +132,6 @@ import Button from "./Button.astro";
 
     .hero-copy {
       font-size: var(--text-lg);
-    }
-  }
-
-  @media (width < 920px) {
-    .marquee-hero:has(.lights-toggle:not([hidden])) {
-      padding-top: var(--space-3xl);
     }
   }
 

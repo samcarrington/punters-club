@@ -24,25 +24,6 @@ const poster = upcoming?.posterUrl
 const cueLabel =
   upcoming?.matchedBy === "guest" ? NEXT_SHOW.guestLabel : NEXT_SHOW.showLabel;
 ---
-<script is:inline define:vars={{ formatOptions: SHOW_TIME_FORMAT_OPTIONS }}>
-  const nextShowTime = document.querySelector("[data-next-show-time]");
-
-  if (nextShowTime instanceof HTMLTimeElement) {
-    const startsAtUtc = nextShowTime.dateTime;
-    const visitorTimeZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
-
-    if (startsAtUtc && visitorTimeZone) {
-      const startsAt = new Date(startsAtUtc);
-      const formatter = new Intl.DateTimeFormat(navigator.language || "en-GB", {
-        ...formatOptions,
-        timeZone: visitorTimeZone,
-      });
-
-      nextShowTime.textContent = formatter.format(startsAt);
-      nextShowTime.title = `Local time: ${visitorTimeZone}`;
-    }
-  }
-</script>
 
 {result.status === NEXT_SHOW.upcomingStatus ? (
   <article class="next-show-insert">
@@ -82,6 +63,26 @@ const cueLabel =
     <p class="next-show-empty-text">{NEXT_SHOW.emptyText}</p>
   </div>
 )}
+
+<script is:inline define:vars={{ formatOptions: SHOW_TIME_FORMAT_OPTIONS }}>
+  const nextShowTime = document.querySelector("[data-next-show-time]");
+
+  if (nextShowTime instanceof HTMLTimeElement) {
+    const startsAtUtc = nextShowTime.dateTime;
+    const visitorTimeZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+
+    if (startsAtUtc && visitorTimeZone) {
+      const startsAt = new Date(startsAtUtc);
+      const formatter = new Intl.DateTimeFormat(navigator.language || "en-GB", {
+        ...formatOptions,
+        timeZone: visitorTimeZone,
+      });
+
+      nextShowTime.textContent = formatter.format(startsAt);
+      nextShowTime.title = `Local time: ${visitorTimeZone}`;
+    }
+  }
+</script>
 
 <style>
   .next-show-insert {
@@ -236,7 +237,7 @@ const cueLabel =
     min-height: 2.75rem;
   }
 
-  @media (min-width: 500px) and (max-width: 919px) {
+  @media (min-width: 500px) {
     .next-show-body {
       display: grid;
       grid-template-columns: minmax(8.5rem, clamp(10rem, 30vw, 14rem)) minmax(
@@ -249,6 +250,20 @@ const cueLabel =
     .next-show-poster {
       aspect-ratio: 1 / 1;
       max-width: 14rem;
+    }
+  }
+
+  @media (min-width: 920px) {
+    /* The 920px hero rail is narrow again, so restore the stacked layout. */
+    .next-show-body {
+      display: flex;
+      grid-template-columns: none;
+      align-items: normal;
+    }
+
+    .next-show-poster {
+      aspect-ratio: 4 / 3;
+      max-width: none;
     }
   }
 </style>

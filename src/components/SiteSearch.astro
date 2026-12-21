@@ -495,20 +495,6 @@ import { SITE } from "../lib/constants";
     display: none;
   }
 
-  @media (min-width: 769px) {
-    .site-search-trigger {
-      padding-inline: var(--space-sm);
-    }
-
-    .site-search-trigger-label {
-      display: inline;
-    }
-
-    .site-search-trigger-mobile-label {
-      display: none;
-    }
-  }
-
   .site-search-dialog {
     width: 100%;
     max-width: none;
@@ -729,6 +715,18 @@ import { SITE } from "../lib/constants";
   }
 
   @media (min-width: 769px) {
+    .site-search-trigger {
+      padding-inline: var(--space-sm);
+    }
+
+    .site-search-trigger-label {
+      display: inline;
+    }
+
+    .site-search-trigger-mobile-label {
+      display: none;
+    }
+
     .site-search-dialog {
       width: min(calc(100% - (2 * var(--space-xl))), var(--content-max-width));
       height: min(42rem, calc(100dvh - 7rem));
