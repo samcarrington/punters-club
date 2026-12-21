@@ -9,7 +9,7 @@ body {
   overflow-x: clip;
   background: var(--color-paper);
   color: var(--color-ink);
-  font-family: var(--font-body);
+  font-family: var(--font-body), sans-serif;
   font-weight: var(--font-weight-body);
   font-size: var(--text-md);
   line-height: 1.55;
@@ -75,7 +75,7 @@ a:not(.btn).is-focus {
 }
 
 .nav-floating-pill :where(.wordmark) {
-  font-family: var(--font-display);
+  font-family: var(--font-display), sans-serif;
   font-weight: var(--font-weight-title);
   font-size: var(--text-xs);
   letter-spacing: -0.01em;
@@ -201,7 +201,7 @@ main {
 h1,
 h2,
 h3 {
-  font-family: var(--font-display);
+  font-family: var(--font-display), sans-serif;
   font-weight: var(--font-weight-title);
   font-style: normal;
   margin: 0;
@@ -920,7 +920,7 @@ h1 {
   letter-spacing: 0.05em;
   color: var(--color-ink-muted);
   margin: 0;
-  font-family: var(--font-body);
+  font-family: var(--font-body), sans-serif;
   font-weight: var(--font-weight-semibold);
 }
 
@@ -1074,7 +1074,7 @@ h1 {
 }
 
 .track-position {
-  font-family: var(--font-display);
+  font-family: var(--font-display), sans-serif;
   font-weight: var(--font-weight-title);
   font-size: var(--text-2xl);
   color: color-mix(in oklch, var(--color-accent) 60%, transparent);
@@ -1322,7 +1322,7 @@ h1 {
 
 .site-search-track-title {
   color: var(--color-overlay-ink);
-  font-family: var(--font-display);
+  font-family: var(--font-display), sans-serif;
   font-size: var(--text-lg);
   font-weight: var(--font-weight-title);
 }
@@ -1406,7 +1406,7 @@ h1 {
 .archive-count {
   font-size: var(--text-sm);
   color: var(--color-ink-muted);
-  font-family: var(--font-display);
+  font-family: var(--font-display), sans-serif;
   font-weight: var(--font-weight-semibold);
   letter-spacing: 0.02em;
   text-transform: uppercase;
@@ -1523,7 +1523,7 @@ h1 {
 }
 
 .archive-index-title {
-  font-family: var(--font-display);
+  font-family: var(--font-display), sans-serif;
   font-size: var(--text-2xl);
   font-weight: var(--font-weight-title);
   line-height: 1.1;
