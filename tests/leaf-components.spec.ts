@@ -59,3 +59,20 @@ test("playlist hover styles still apply to the card and its call to action", asy
   );
   await expect(card).not.toHaveCSS("border-top-color", initialBorder);
 });
+
+test("injected playlist icons retain their scoped sizing", async ({ page }) => {
+  await page.goto("/");
+  const icon = page.locator(".platform-icon").first();
+  const svg = icon.locator("svg");
+  await svg.evaluate((element) => element.setAttribute("viewBox", "0 0 24 48"));
+  await expect(svg).toHaveCSS("display", "block");
+  const dimensions = await icon.evaluate((element) => {
+    const child = element.querySelector("svg");
+    if (!child) throw new Error("Missing playlist icon");
+    return {
+      container: element.getBoundingClientRect().height,
+      icon: child.getBoundingClientRect().height,
+    };
+  });
+  expect(dimensions.icon).toBeCloseTo(dimensions.container, 1);
+});

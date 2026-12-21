@@ -48,11 +48,16 @@ const { playlists } = Astro.props;
             <p>{playlist.description}</p>
             <span class="playlist-card-body__cta-text">
               {iconSvg && (
-                <span class="platform-icon" aria-hidden="true" set:html={iconSvg}>
-                </span>
+                <span
+                  class="platform-icon"
+                  aria-hidden="true"
+                  set:html={iconSvg}
+                />
               )}
               <span>Open on {name}</span>
-              <span><Icon height=".8em" name="gridicons:external" /></span>
+              <span>
+                <Icon height=".8em" name="gridicons:external" />
+              </span>
               <span class="sr-only">(opens in new tab)</span>
             </span>
           </div>
@@ -131,6 +136,20 @@ const { playlists } = Astro.props;
 
   .playlist-grid a:hover .playlist-card {
     border-color: var(--color-accent);
+  }
+
+  .platform-icon {
+    display: inline-flex;
+    align-items: center;
+    width: 0.95em;
+    height: 0.95em;
+    flex-shrink: 0;
+  }
+
+  .platform-icon :global(svg) {
+    width: 100%;
+    height: 100%;
+    display: block;
   }
 
   @media (min-width: 376px) {

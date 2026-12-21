@@ -20,3 +20,43 @@ const { show } = Astro.props;
     <a href={show.url} target="_blank" rel="noreferrer" class="link-external">Open on Mixcloud<span class="sr-only"> (opens in new tab)</span> <Icon height=".8em" name="gridicons:external" /></a>
   </div>
 </article>
+
+<style>
+  .feature-card {
+    background: var(--color-paper);
+    border: var(--rule-thin) solid var(--color-accent);
+    border-radius: var(--radius-sm);
+    padding: var(--space-lg);
+    display: block;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .feature-card-body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+  }
+
+  .feature-card-info h3 {
+    font-size: var(--text-2xl);
+    margin-bottom: var(--space-xs);
+    color: var(--color-ink);
+  }
+
+  .feature-card-info p {
+    margin: 0;
+    color: var(--color-ink-muted);
+    font-size: var(--text-md);
+  }
+
+  .feature-card :where(:global(.btn)) {
+    align-self: flex-start;
+  }
+
+  @media (min-width: 415px) {
+    .feature-card {
+      padding: var(--space-xl);
+    }
+  }
+</style>

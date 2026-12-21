@@ -1,2 +1,5 @@
+@layer reset, base, primitives;
+
 @import "./tokens.css";
-@import "./global.css";
+@import "./base.css";
+@import "./primitives.css" layer(primitives);
