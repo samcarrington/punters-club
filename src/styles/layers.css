@@ -1,0 +1,2 @@
+/* Single source of truth for cascade layer order. Import before any layered rule. */
+@layer reset, base, primitives;

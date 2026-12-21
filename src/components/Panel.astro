@@ -3,13 +3,12 @@ import type { HTMLAttributes } from "astro/types";
 
 type Props = HTMLAttributes<"div"> & {
   as?: "div" | "section";
-  className?: string;
   flush?: boolean;
 };
 
 const {
   as: Tag = "div",
-  className,
+  class: className,
   flush = false,
   ...attributes
 } = Astro.props;
@@ -20,7 +19,7 @@ const {
 </Tag>
 
 <style>
-  @layer reset, base, primitives;
+  @import "../styles/layers.css";
 
   @layer primitives {
     .panel {

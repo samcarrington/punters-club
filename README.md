@@ -22,7 +22,7 @@ pnpm run build     # astro build only - does not call any third-party APIs
 pnpm run preview   # preview the built static site
 pnpm run lint      # check formatting, lint rules, and import order (Biome)
 pnpm run lint:fix  # apply safe fixes for the above
-pnpm run typecheck # tsc --noEmit
+pnpm run typecheck # tsc --noEmit --runExternalCode (includes .astro files)
 pnpm run test      # Vitest, including hero animation lifecycle tests
 ```
 

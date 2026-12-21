@@ -1,5 +1,6 @@
 ---
 import ArchiveIndexItem from "../../components/ArchiveIndexItem.astro";
+import ExternalLink from "../../components/ExternalLink.astro";
 import generatedShowsData from "../../data/shows.generated.json";
 import PuntersLayout from "../../layouts/PuntersLayout.astro";
 import { RADIO_WATERS, SITE } from "../../lib/constants";
@@ -36,7 +37,7 @@ const jsonLd = buildShowListStructuredData(shows, { pageUrl: canonicalUrl });
     <header class="archive-masthead">
       <h1>The Archive</h1>
       <div class="archive-masthead-copy">
-        <p>It started with a family broadcast in support of Awamu, and turned into a regular show. We're very happy being part of the <a href={RADIO_WATERS.url} rel="noopener" target="_blank">Radio Waters</a> Community.</p>
+        <p>It started with a family broadcast in support of Awamu, and turned into a regular show. We're very happy being part of the <ExternalLink href={RADIO_WATERS.url} icon={false} inline={false}>Radio Waters</ExternalLink> Community.</p>
         <p>Dig through every episode of The Punters' Club. Find what you missed, revisit the ones you loved, and check-out the tracklist if we have it.</p>
       </div>
     </header>

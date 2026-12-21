@@ -1,12 +1,21 @@
 ---
-interface Props {
-  variant?: "default" | "index";
-}
+import type { HTMLAttributes } from "astro/types";
 
-const { variant = "default" } = Astro.props;
+type Props = HTMLAttributes<"span"> & {
+  variant?: "default" | "index";
+};
+
+const { variant = "default", class: className, ...attributes } = Astro.props;
 ---
 
-<span class:list={["archive-genre-pill", { "archive-genre-pill--index": variant === "index" }]}><slot /></span>
+<span
+  {...attributes}
+  class:list={[
+    "archive-genre-pill",
+    { "archive-genre-pill--index": variant === "index" },
+    className,
+  ]}
+><slot /></span>
 
 <style>
   .archive-genre-pill {

@@ -1,33 +1,42 @@
 ---
 import type { HTMLAttributes } from "astro/types";
 
-type Props = {
-  variant?: "primary" | "secondary";
-} & (
-  | (HTMLAttributes<"a"> & { href: string })
-  | (HTMLAttributes<"button"> & { href?: never })
-);
+type Variant = "primary" | "secondary";
+type ButtonType = HTMLAttributes<"button">["type"];
+
+type Props =
+  | (HTMLAttributes<"a"> & {
+      href: string;
+      variant?: Variant;
+      disabled?: never;
+    })
+  | (Omit<HTMLAttributes<"button">, "type"> & {
+      href?: never;
+      variant?: Variant;
+      type?: ButtonType;
+    });
 
 const {
   variant = "primary",
   href,
+  type,
   class: className,
   ...attributes
 } = Astro.props;
+const classes = ["btn", `btn-${variant}`, className];
 ---
 
 {href !== undefined ? (
-  <a {...attributes} href={href} class:list={["btn", `btn-${variant}`, className]}>
+  <a {...attributes} href={href} type={type} class:list={classes}>
     <slot />
   </a>
 ) : (
-  <button {...attributes} type={attributes.type ?? "button"} class:list={["btn", `btn-${variant}`, className]}>
+  <button {...attributes} type={(type as ButtonType) ?? "button"} class:list={classes}>
     <slot />
   </button>
 )}
-
 <style>
-  @layer reset, base, primitives;
+  @import "../styles/layers.css";
 
   @layer primitives {
     .btn {

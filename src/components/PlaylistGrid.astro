@@ -2,6 +2,7 @@
 import { Image } from "astro:assets";
 import { Icon } from "astro-icon/components";
 import { detectPlatform, platformIconSvg, platformName } from "../lib/platform";
+import ExternalLink from "./ExternalLink.astro";
 
 interface PlaylistData {
   title: string;
@@ -24,11 +25,11 @@ const { playlists } = Astro.props;
     const iconSvg = platformIconSvg(platform);
     const name = platformName(platform) || "External site";
     return (
-      <a
+      <ExternalLink
         class="link-external-full"
         href={playlist.url}
-        target="_blank"
-        rel="noreferrer"
+        icon={false}
+        inline={false}
       >
         <div class="playlist-card">
           {playlist.thumbnail_url ? (
@@ -58,11 +59,10 @@ const { playlists } = Astro.props;
               <span>
                 <Icon height=".8em" name="gridicons:external" />
               </span>
-              <span class="sr-only">(opens in new tab)</span>
             </span>
           </div>
         </div>
-      </a>
+      </ExternalLink>
     );
   })}
 </div>

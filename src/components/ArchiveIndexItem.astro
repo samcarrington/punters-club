@@ -2,7 +2,7 @@
 import { Image } from "astro:assets";
 import { SITE } from "../lib/constants";
 import type { Show } from "../lib/mixcloud";
-import GenrePill from "./GenrePill.astro";
+import GenreList from "./GenreList.astro";
 
 interface Props {
   show: Show;
@@ -32,11 +32,7 @@ const sortDate = Number.isFinite(time) ? String(time) : "";
     <h2 class="archive-index-title">{show.title}</h2>
     {description && <div class="archive-index-desc">{description}</div>}
 
-    {show.tags && show.tags.length > 0 && (
-      <div class="archive-index-tags" aria-label="Genres">
-        {show.tags.map((tag) => <GenrePill variant="index">{tag.name}</GenrePill>)}
-      </div>
-    )}
+    <GenreList class="archive-index-tags" tags={show.tags} variant="index" />
   </div>
 
   <div class="archive-index-meta">
@@ -135,9 +131,6 @@ const sortDate = Number.isFinite(time) ? String(time) : "";
   }
 
   .archive-index-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-2xs);
     margin-top: var(--space-sm);
   }
 

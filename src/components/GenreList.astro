@@ -1,0 +1,37 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import GenrePill from "./GenrePill.astro";
+
+type Props = HTMLAttributes<"span"> & {
+  tags?: { name: string }[];
+  variant?: "default" | "index";
+};
+
+const {
+  tags = [],
+  variant = "default",
+  class: className,
+  ...attributes
+} = Astro.props;
+---
+
+{tags.length > 0 && (
+  <span
+    {...attributes}
+    class:list={["genre-list", className]}
+    role="list"
+    aria-label="Genres"
+  >
+    {tags.map((tag) => (
+      <GenrePill variant={variant} role="listitem">{tag.name}</GenrePill>
+    ))}
+  </span>
+)}
+
+<style>
+  .genre-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2xs);
+  }
+</style>

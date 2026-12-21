@@ -39,13 +39,6 @@
   object-fit: cover;
 }
 
-.link-external {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2xs);
-  text-decoration: none;
-}
-
 .sr-only {
   position: absolute;
   width: 1px;

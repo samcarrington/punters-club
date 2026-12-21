@@ -1,5 +1,4 @@
-@layer reset, base, primitives;
-
+@import "./layers.css";
 @import "./tokens.css";
 @import "./base.css";
 @import "./primitives.css" layer(primitives);

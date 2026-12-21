@@ -34,7 +34,7 @@
     line-height: 1.55;
   }
 
-  a:not(.btn) {
+  a {
     color: var(--color-accent);
     text-decoration-color: var(--color-accent);
     text-underline-offset: 0.16em;
@@ -44,7 +44,7 @@
       text-underline-offset var(--dur-fast) var(--ease-out);
   }
 
-  a:not(.btn):hover {
+  a:hover {
     color: color-mix(
       in oklch,
       var(--color-accent) 70%,
@@ -57,7 +57,7 @@
     );
   }
 
-  a:not(.btn):focus-visible {
+  a:focus-visible {
     outline: var(--rule-thick) solid var(--color-focus);
     outline-offset: var(--space-2xs);
   }
