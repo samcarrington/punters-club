@@ -1,5 +1,7 @@
 import { expect, test } from "@playwright/test";
-import nextShow from "../src/data/next-show.generated.json" with { type: "json" };
+import nextShow from "../src/data/next-show.generated.json" with {
+  type: "json",
+};
 import { SHOW_TIME_FORMAT_OPTIONS } from "../src/lib/local-time";
 
 const timezoneId = "America/New_York";
@@ -14,9 +16,7 @@ test.beforeEach(async ({ page }) => {
   );
 });
 
-test("next show time is shown in the visitor's time zone", async ({
-  page,
-}) => {
+test("next show time is shown in the visitor's time zone", async ({ page }) => {
   test.skip(
     nextShow.status !== "upcoming" || !("show" in nextShow),
     "No upcoming show in the generated data",

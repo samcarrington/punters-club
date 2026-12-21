@@ -57,9 +57,7 @@ describe("cascade layer order", () => {
       if (firstLayer === -1) continue;
       const layerImport = style.search(/@import\s+"[^"]*styles\/layers\.css";/);
       expect(layerImport, path.relative(srcDir, file)).toBeGreaterThan(-1);
-      expect(layerImport, path.relative(srcDir, file)).toBeLessThan(
-        firstLayer,
-      );
+      expect(layerImport, path.relative(srcDir, file)).toBeLessThan(firstLayer);
     }
   });
 
@@ -68,8 +66,10 @@ describe("cascade layer order", () => {
     for (const file of await sourceFiles(srcDir)) {
       const source = await readFile(file, "utf8");
       for (const name of [...layerBlockNames(source), ...importLayer(source)]) {
-        expect(layers, `${path.relative(srcDir, file)} uses @layer ${name}`)
-          .toContain(name);
+        expect(
+          layers,
+          `${path.relative(srcDir, file)} uses @layer ${name}`,
+        ).toContain(name);
       }
     }
   });

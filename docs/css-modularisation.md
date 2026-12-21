@@ -122,10 +122,11 @@ Worth doing as low-risk, incremental hygiene. The return comes from fewer split,
 
 ```text
 src/styles/
+  layers.css        # single source of truth for cascade layer order
   tokens.css        # unlayered custom properties
   base.css          # @layer reset, base: box-sizing, reduced motion, html/body, a, h1–h3, main
-  primitives.css    # imported into @layer primitives: .band, .sr-only, .link-external, and shared artwork/nav styles
-  index.css         # @layer order declaration + @imports above (single entry)
+  primitives.css    # imported into @layer primitives: .band, .sr-only, .nav-control, shared artwork
+  index.css         # imports layers.css first, then the files above (single entry)
 src/layouts/PuntersLayout.astro   # imports styles/index.css once (pages stop importing CSS)
 src/components/*.astro             # each owns its own <style> block
 ```
@@ -134,26 +135,39 @@ Repeated primitives that now have components with scoped styles:
 
 | Component | Replaces | Current call sites |
 | --- | --- | --- |
-| `Button.astro` (`variant="primary" \| "secondary"`, `href?`) | `class="btn btn-*"` | AppHeader, HomeHero (×2), CookieConsent (×2), `[slug]` |
-| `Panel.astro` (`as="div" \| "section"`, `flush?`, `className?`) | `class="panel panel-flush"` | Tracklist and homepage sections |
-| `ExternalLink.astro` | `link-external` + sr-only "(opens in new tab)" + `gridicons:external` icon | LatestShow, NextShow, ShowArchive, PlaylistGrid |
-| `GenrePill.astro` / `GenreList.astro` | `.archive-genre-pill` markup + cross-component override | ShowArchive, `shows/index` |
+| `Button.astro` (`variant="primary" \| "secondary"`, `href?`, `type?`) | `class="btn btn-*"` | AppHeader, HomeHero (×2), CookieConsent (×2), `[slug]` |
+| `Panel.astro` (`as="div" \| "section"`, `flush?`, `class?`) | `class="panel panel-flush"` | Tracklist and homepage sections |
+| `ExternalLink.astro` (`href`, `icon?`, `inline?`, `class?`) | `target="_blank"` link + sr-only "(opens in new tab)" + `gridicons:external` icon | LatestShow, NextShow, ShowArchive, PlaylistGrid, `shows/index` |
+| `GenreList.astro` (`tags`, `variant?`, `class?`) + `GenrePill.astro` | Genre list markup and the `.archive-genre-pill` cross-component override | ShowArchive, ArchiveIndexItem |
 | `Tracklist.astro` | tracklist markup + CSS | `shows/[slug]` |
 | `ArchiveIndexItem.astro` | archive index row | `shows/index` |
 
-`Button` and `Panel` own their scoped styles in the `primitives` layer; they preserve the existing classes and forward HTML attributes. `Button` renders an anchor when given `href`, and a button otherwise. Each declares layer order before its rules because Astro may emit component CSS before the entry stylesheet.
+`Button`, `Panel` and `ExternalLink` keep their scoped styles in the `primitives` layer, keep the existing class names and forward HTML attributes. Every component uses Astro's `class` prop convention.
+
+- `Button` renders an anchor when given `href` and a `<button type="button">` otherwise. Its prop types reject `disabled` on links.
+- `ExternalLink` always opens a new tab and announces it to screen readers. Set `icon={false}` when the caller places its own icon, and `inline={false}` when the caller lays out the link, such as a playlist card or a link in running text.
+- `GenreList` renders nothing without tags, otherwise a labelled `role="list"` of pills.
 
 ### 4.2 Cascade layers
 
 ```css
-/* styles/index.css */
+/* styles/layers.css — the only place the order is written */
 @layer reset, base, primitives;
+
+/* styles/index.css */
+@import "./layers.css";
 @import "./tokens.css";
 @import "./base.css"; /* declares reset and base layers */
 @import "./primitives.css" layer(primitives);
 ```
 
-Astro scoped component styles are **unlayered**, so they automatically override every layered global rule, whatever the specificity. This is the ordering we want: component styles win over primitives, which win over base. It also removes the need for patterns like `a:not(.btn)` and most `:where()` guards.
+A component that writes layered rules imports `layers.css` at the top of its `<style>` block. Astro can emit component CSS before the entry stylesheet, and the first layer a browser sees fixes the order. `src/styles/style-conventions.test.ts` fails if:
+
+- any other file declares a layer order;
+- a component writes layered rules without importing `layers.css` first;
+- an undeclared layer name is used.
+
+Astro scoped component styles are **unlayered**, so they automatically override every layered global rule, whatever the specificity. This is the ordering we want: component styles win over primitives, which win over base. Base link rules therefore apply to `a` directly, with no `:not(.btn)` guard.
 
 > Caveat: once the global CSS is layered, any **remaining** unlayered global rule also beats every layer. Migrate a whole file into layers at once rather than partially.
 > Important declarations reverse layer order. Reduced-motion overrides therefore live in the first (`reset`) layer, so they also override important component declarations.
@@ -161,9 +175,9 @@ Astro scoped component styles are **unlayered**, so they automatically override 
 ### 4.3 Conventions to adopt
 
 1. **A component owns every rule whose subject is its own markup.** Parents style only a wrapper they render. They never reach into a child's classes (no `.show-detail .mixcloud-widget`). Use a prop for variants instead, for example `<MixcloudWidget transparent />` or `variant`.
-2. **Use classes, not bare element selectors**, inside components (`.archive-grid a` → `.archive-show-link`, which already exists in markup).
+2. **Use classes, not bare element selectors**, inside components (`.archive-grid a` → `.archive-show-link`). Two exceptions remain, because the component cannot class the element: `Panel` styles a slotted `h2` with `:global(h2)`, and `PlaylistGrid` sizes the injected platform SVG with `:global(svg)`.
 3. **No raw colour literals** outside `tokens.css`. Add `--color-overlay-accent` (`oklch(43% 0.16 326)`) and `--color-overlay-field` (white).
-4. **Standardise on a few breakpoints**, for example `sm 415`, `md 769`, `lg 920`, and document them in `tokens.css`. Fix the `matchMedia("(min-width: 768px)")` mismatch in `SiteSearch.astro`. Optionally enable Lightning CSS `@custom-media` (`vite.css.transformer: "lightningcss"` with `drafts.customMedia`) so breakpoints can be named. Check that the build and browser targets support this before adopting it.
+4. **Mobile-first breakpoints.** Write base rules for the smallest screen, then add `@media (min-width: …)` blocks after them in ascending order. Never use `max-width` or `width <` queries. To undo a narrower layout at a wider size, override it in the wider block. `style-conventions.test.ts` rejects `max-width` queries. The breakpoints in use are 376, 415, 500, 600, 769 and 920 px; 769 is the tablet step. Naming them is future work: document them in `tokens.css` or adopt Lightning CSS `@custom-media` (`vite.css.transformer: "lightningcss"` with `drafts.customMedia`) once build and browser support are checked.
 5. **Keep class names stable** wherever tests depend on them (§2.4).
 
 ---
@@ -184,9 +198,9 @@ Astro scoped component styles are **unlayered**, so they automatically override 
 
 ## 6. Migration plan (incremental, one PR each)
 
-Each step should leave `pnpm run build`, `pnpm run lint`, `pnpm test` and `pnpm test:hero` green and the pages visually unchanged. Compare screenshots at 375, 414, 768, 769 and 1280 px.
+Each step should leave `pnpm run build`, `pnpm run lint`, `pnpm run typecheck` and `pnpm test` green, plus the full browser suite (`pnpm exec playwright test`, run on a development machine), and the pages visually unchanged. Compare screenshots at 375, 414, 768, 769 and 1280 px.
 
-Steps 0–7 are complete. The tablet breakpoint is now 769 px throughout;
+All steps are complete. The tablet breakpoint is now 769 px throughout;
 at exactly 768 px the archive masthead and show title use their mobile layouts.
 The menu and search buttons share a global `.nav-control` primitive.
 
@@ -204,6 +218,12 @@ The menu and search buttons share a global `.nav-control` primitive.
 6. **Complete — `ShowArchive` + `GenrePill`:** extract the pill, remove the cross-component override, and keep `.has-js` behaviour component-scoped via `:global(.has-js)`.
 7. **Complete — page-level styles:** move archive index and show detail CSS into `shows/index.astro` and `shows/[slug].astro`, and extract `ArchiveIndexItem` and `Tracklist` with their own styles.
 8. **Complete — layer the remainder:** split the global rules into `base.css` and `primitives.css` under `@layer`, move latest-show rules to their owners, then delete `global.css`.
+9. **Complete — follow-up from code review:**
+   - Extract `Button`, `Panel`, `ExternalLink` and `GenreList`.
+   - Make `layers.css` the only place the layer order is written.
+   - Replace bare element selectors with classes.
+   - Rewrite breakpoints mobile-first and remove dead selectors.
+   - Type-check `.astro` files with `@astrojs/ts-content-mapper`.
 
 Expected end state: about 300 lines of global CSS (tokens, base, primitives). Every other rule lives next to its markup.
 

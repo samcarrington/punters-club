@@ -8,7 +8,7 @@ test.beforeEach(async ({ page }) => {
   );
 });
 
-test("unlayered component styles override more specific primitives", async ({
+test("unlayered styles override layered primitives regardless of specificity", async ({
   page,
 }) => {
   await page.goto("/");
@@ -34,4 +34,20 @@ test("reduced motion overrides even unlayered important declarations", async ({
   await expect(card).toHaveCSS("animation-duration", "0.123s");
   await expect(card).toHaveCSS("transition-duration", "0.123s");
   await expect(card).toHaveCSS("scroll-behavior", "auto");
+});
+
+test("base link states never restyle link buttons", async ({ page }) => {
+  await page.goto("/");
+  for (const name of ["Play latest show", "Browse archive"]) {
+    const button = page.getByRole("link", { name });
+    const color = await button.evaluate(
+      (element) => getComputedStyle(element).color,
+    );
+    await button.hover();
+    await expect(button).toHaveCSS("color", color);
+    await expect(button).toHaveCSS("text-decoration-line", "none");
+    await button.focus();
+    await expect(button).toHaveCSS("outline-style", "solid");
+    await expect(button).toHaveCSS("outline-offset", "4px");
+  }
 });
