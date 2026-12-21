@@ -2,6 +2,7 @@
 import { Image } from "astro:assets";
 import { Icon } from "astro-icon/components";
 import { detectPlatform, platformIconSvg, platformName } from "../lib/platform";
+import ExternalLink from "./ExternalLink.astro";
 
 interface PlaylistData {
   title: string;
@@ -24,11 +25,11 @@ const { playlists } = Astro.props;
     const iconSvg = platformIconSvg(platform);
     const name = platformName(platform) || "External site";
     return (
-      <a
+      <ExternalLink
         class="link-external-full"
         href={playlist.url}
-        target="_blank"
-        rel="noreferrer"
+        icon={false}
+        inline={false}
       >
         <div class="playlist-card">
           {playlist.thumbnail_url ? (
@@ -44,20 +45,24 @@ const { playlists } = Astro.props;
             <div class="poster-placeholder" aria-hidden="true"></div>
           )}
           <div class="playlist-card-body">
-            <h3>{playlist.title}</h3>
-            <p>{playlist.description}</p>
+            <h3 class="playlist-card-title">{playlist.title}</h3>
+            <p class="playlist-card-desc">{playlist.description}</p>
             <span class="playlist-card-body__cta-text">
               {iconSvg && (
-                <span class="platform-icon" aria-hidden="true" set:html={iconSvg}>
-                </span>
+                <span
+                  class="platform-icon"
+                  aria-hidden="true"
+                  set:html={iconSvg}
+                />
               )}
               <span>Open on {name}</span>
-              <span><Icon height=".8em" name="gridicons:external" /></span>
-              <span class="sr-only">(opens in new tab)</span>
+              <span>
+                <Icon height=".8em" name="gridicons:external" />
+              </span>
             </span>
           </div>
         </div>
-      </a>
+      </ExternalLink>
     );
   })}
 </div>
@@ -96,14 +101,14 @@ const { playlists } = Astro.props;
     display: contents;
   }
 
-  .playlist-card h3 {
+  .playlist-card-title {
     align-self: start;
     grid-column: 2;
     grid-row: 1;
     font-size: var(--text-xl);
   }
 
-  .playlist-card p {
+  .playlist-card-desc {
     align-self: start;
     grid-column: 2;
     grid-row: 2;
@@ -129,8 +134,22 @@ const { playlists } = Astro.props;
     text-decoration: underline;
   }
 
-  .playlist-grid a:hover .playlist-card {
+  .link-external-full:hover .playlist-card {
     border-color: var(--color-accent);
+  }
+
+  .platform-icon {
+    display: inline-flex;
+    align-items: center;
+    width: 0.95em;
+    height: 0.95em;
+    flex-shrink: 0;
+  }
+
+  .platform-icon :global(svg) {
+    width: 100%;
+    height: 100%;
+    display: block;
   }
 
   @media (min-width: 376px) {

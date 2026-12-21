@@ -1,0 +1,39 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { Icon } from "astro-icon/components";
+
+type Props = Omit<HTMLAttributes<"a">, "target" | "rel"> & {
+  href: string;
+  /** Show the trailing external-link icon. */
+  icon?: boolean;
+  /** Apply the inline text-and-icon layout. Set false when the caller lays out the link itself. */
+  inline?: boolean;
+};
+
+const {
+  icon = true,
+  inline = true,
+  class: className,
+  ...attributes
+} = Astro.props;
+---
+
+<a
+  {...attributes}
+  class:list={[{ "link-external": inline }, className]}
+  target="_blank"
+  rel="noreferrer"
+><slot /><span class="sr-only"> (opens in new tab)</span>{icon && <Icon height=".8em" name="gridicons:external" />}</a>
+
+<style>
+  @import "../styles/layers.css";
+
+  @layer primitives {
+    .link-external {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2xs);
+      text-decoration: none;
+    }
+  }
+</style>

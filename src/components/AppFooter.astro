@@ -4,16 +4,16 @@ import { RADIO_WATERS, SITE } from "../lib/constants";
 ---
 
 <section id="about" class="pre-footer band" aria-labelledby="about-title">
-  <h2 id="about-title">Why we're here</h2>
+  <h2 id="about-title" class="pre-footer-title">Why we're here</h2>
   <div class="about-copy">
-  <p>We are punters first: listeners, dancers, with a lifetime around sound systems. No DJ mystique, no industry gloss, just years of love for records and the thrill of sharing them.</p>
-  <p>The Punters' Club flips the script: amateurs entertaining the professionals for an hour each, with joy, taste, and a lot of fun.</p>
+  <p class="about-text">We are punters first: listeners, dancers, with a lifetime around sound systems. No DJ mystique, no industry gloss, just years of love for records and the thrill of sharing them.</p>
+  <p class="about-text">The Punters' Club flips the script: amateurs entertaining the professionals for an hour each, with joy, taste, and a lot of fun.</p>
   </div>
 </section>
 <footer class="site-footer band footer-statement">
-  <p>{SITE.name} · on {RADIO_WATERS.name}</p>
+  <p class="site-footer-credit">{SITE.name} · on {RADIO_WATERS.name}</p>
   <a class="radio-waters-logo-link" href={RADIO_WATERS.url} target="_blank" rel="noreferrer" aria-label={`${RADIO_WATERS.name} website`}>
-    <Image src="/assets/radio-waters-white-transparent.png" alt={RADIO_WATERS.name} width={850} height={499} loading="lazy" decoding="async" />
+    <Image class="radio-waters-logo" src="/assets/radio-waters-white-transparent.png" alt={RADIO_WATERS.name} width={850} height={499} loading="lazy" decoding="async" />
     <span class="sr-only">{RADIO_WATERS.name} website (opens in new tab)</span>
   </a>
 </footer>
@@ -27,15 +27,7 @@ import { RADIO_WATERS, SITE } from "../lib/constants";
     gap: var(--space-xl);
   }
 
-  @media (min-width: 920px) {
-    .pre-footer {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
-      align-items: start;
-      gap: var(--space-4xl);
-    }
-  }
-
-  .pre-footer h2 {
+  .pre-footer-title {
     font-size: var(--text-3xl);
     margin-bottom: var(--space-md);
     letter-spacing: -0.02em;
@@ -46,12 +38,12 @@ import { RADIO_WATERS, SITE } from "../lib/constants";
     font-size: var(--text-lg);
   }
 
-  .about-copy p {
+  .about-text {
     max-width: 65ch;
     margin: 0;
   }
 
-  .about-copy p + p {
+  .about-text + .about-text {
     margin-top: var(--space-md);
   }
 
@@ -67,7 +59,7 @@ import { RADIO_WATERS, SITE } from "../lib/constants";
     gap: var(--space-sm);
   }
 
-  .site-footer p {
+  .site-footer-credit {
     margin: 0;
     min-height: 2.75rem;
     display: flex;
@@ -80,7 +72,7 @@ import { RADIO_WATERS, SITE } from "../lib/constants";
     min-height: 2.75rem;
   }
 
-  .radio-waters-logo-link img {
+  .radio-waters-logo {
     display: block;
     width: clamp(4.5rem, 5vw, 8rem);
     height: auto;
@@ -89,6 +81,14 @@ import { RADIO_WATERS, SITE } from "../lib/constants";
   @media (min-width: 769px) {
     .site-footer {
       flex-direction: row;
+    }
+  }
+
+  @media (min-width: 920px) {
+    .pre-footer {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+      align-items: start;
+      gap: var(--space-4xl);
     }
   }
 </style>

@@ -4,7 +4,8 @@ import { Image } from "astro:assets";
 import { Icon } from "astro-icon/components";
 import { SHOW_ARCHIVE, SITE } from "../lib/constants";
 import type { Show } from "../lib/mixcloud";
-import GenrePill from "./GenrePill.astro";
+import ExternalLink from "./ExternalLink.astro";
+import GenreList from "./GenreList.astro";
 
 export interface Props {
   shows: Show[];
@@ -25,11 +26,7 @@ const hasOverflowShows = shows.length > visibleShowCount;
       {show.artwork ? <Image class="poster-placeholder poster-sm archive-artwork" src={show.artwork} alt={show.title} width="300" height="300" loading="lazy" /> : <div class="poster-placeholder poster-sm" aria-hidden="true"></div>}
       <span class="archive-show-copy">
         <span class="archive-item-title">{show.title}</span>
-        {show.tags && show.tags.length > 0 && (
-          <span class="archive-genre-list" aria-label="Genres">
-            {show.tags.map((tag) => <GenrePill>{tag.name}</GenrePill>)}
-          </span>
-        )}
+        <GenreList class="archive-genre-list" tags={show.tags} />
       </span>
     </a>
   ))}
@@ -38,9 +35,9 @@ const hasOverflowShows = shows.length > visibleShowCount;
       {SHOW_ARCHIVE.moreButtonLabel}
     </button>
   )}
-  <a class="archive-profile-link link-external" href={SHOW_ARCHIVE.profileUrl} target="_blank" rel="noreferrer" data-show-archive-profile data-show-archive-profile-hidden={hasOverflowShows ? '' : undefined}>
-    <span class="archive-item-title">{SHOW_ARCHIVE.profileLabel} <Icon height=".8em"name="gridicons:external" /></span>
-  </a>
+  <ExternalLink class="archive-profile-link" href={SHOW_ARCHIVE.profileUrl} icon={false} data-show-archive-profile data-show-archive-profile-hidden={hasOverflowShows ? '' : undefined}>
+    <span class="archive-item-title">{SHOW_ARCHIVE.profileLabel} <Icon height=".8em" name="gridicons:external" /></span>
+  </ExternalLink>
 </div>
 
 <script is:inline>
@@ -111,12 +108,6 @@ const hasOverflowShows = shows.length > visibleShowCount;
     text-overflow: ellipsis;
     min-width: 0;
     font-weight: var(--font-weight-semibold);
-  }
-
-  .archive-genre-list {
-    display: flex;
-    flex-wrap: wrap;
-    gap: calc(var(--space-xs) / 2);
   }
 
   :global(.has-js) [data-show-archive-extra],

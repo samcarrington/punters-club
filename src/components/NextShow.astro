@@ -1,11 +1,11 @@
 ---
 import { Image } from "astro:assets";
 import type { ImageMetadata } from "astro";
-import { Icon } from "astro-icon/components";
 import rawResult from "../data/next-show.generated.json";
 import { NEXT_SHOW } from "../lib/constants";
 import { formatShowTime, SHOW_TIME_FORMAT_OPTIONS } from "../lib/local-time";
 import type { NextShowResult } from "../lib/next-show";
+import ExternalLink from "./ExternalLink.astro";
 
 const result = rawResult as NextShowResult;
 
@@ -24,25 +24,6 @@ const poster = upcoming?.posterUrl
 const cueLabel =
   upcoming?.matchedBy === "guest" ? NEXT_SHOW.guestLabel : NEXT_SHOW.showLabel;
 ---
-<script is:inline define:vars={{ formatOptions: SHOW_TIME_FORMAT_OPTIONS }}>
-  const nextShowTime = document.querySelector("[data-next-show-time]");
-
-  if (nextShowTime instanceof HTMLTimeElement) {
-    const startsAtUtc = nextShowTime.dateTime;
-    const visitorTimeZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
-
-    if (startsAtUtc && visitorTimeZone) {
-      const startsAt = new Date(startsAtUtc);
-      const formatter = new Intl.DateTimeFormat(navigator.language || "en-GB", {
-        ...formatOptions,
-        timeZone: visitorTimeZone,
-      });
-
-      nextShowTime.textContent = formatter.format(startsAt);
-      nextShowTime.title = `Local time: ${visitorTimeZone}`;
-    }
-  }
-</script>
 
 {result.status === NEXT_SHOW.upcomingStatus ? (
   <article class="next-show-insert">
@@ -70,11 +51,9 @@ const cueLabel =
         </time>
         <h3 class="next-show-title">{result.show.title}</h3>
         {result.show.description && <p class="next-show-desc">{result.show.description}</p>}
-        <a href={result.show.url} class="next-show-link link-external" target="_blank" rel="noreferrer">
+        <ExternalLink href={result.show.url} class="next-show-link">
           {NEXT_SHOW.ctaLabel}
-          <span class="sr-only"> (opens in new tab)</span>
-          <Icon height=".8em" name="gridicons:external" />
-        </a>
+        </ExternalLink>
       </div>
     </div>
   </article>
@@ -84,6 +63,26 @@ const cueLabel =
     <p class="next-show-empty-text">{NEXT_SHOW.emptyText}</p>
   </div>
 )}
+
+<script is:inline define:vars={{ formatOptions: SHOW_TIME_FORMAT_OPTIONS }}>
+  const nextShowTime = document.querySelector("[data-next-show-time]");
+
+  if (nextShowTime instanceof HTMLTimeElement) {
+    const startsAtUtc = nextShowTime.dateTime;
+    const visitorTimeZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+
+    if (startsAtUtc && visitorTimeZone) {
+      const startsAt = new Date(startsAtUtc);
+      const formatter = new Intl.DateTimeFormat(navigator.language || "en-GB", {
+        ...formatOptions,
+        timeZone: visitorTimeZone,
+      });
+
+      nextShowTime.textContent = formatter.format(startsAt);
+      nextShowTime.title = `Local time: ${visitorTimeZone}`;
+    }
+  }
+</script>
 
 <style>
   .next-show-insert {
@@ -238,7 +237,7 @@ const cueLabel =
     min-height: 2.75rem;
   }
 
-  @media (min-width: 500px) and (max-width: 919px) {
+  @media (min-width: 500px) {
     .next-show-body {
       display: grid;
       grid-template-columns: minmax(8.5rem, clamp(10rem, 30vw, 14rem)) minmax(
@@ -251,6 +250,20 @@ const cueLabel =
     .next-show-poster {
       aspect-ratio: 1 / 1;
       max-width: 14rem;
+    }
+  }
+
+  @media (min-width: 920px) {
+    /* The 920px hero rail is narrow again, so restore the stacked layout. */
+    .next-show-body {
+      display: flex;
+      grid-template-columns: none;
+      align-items: normal;
+    }
+
+    .next-show-poster {
+      aspect-ratio: 4 / 3;
+      max-width: none;
     }
   }
 </style>

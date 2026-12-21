@@ -103,7 +103,7 @@ override unless the underlying false positives are addressed upstream.
 ```bash
 pnpm run typecheck
 ```
-Runs `tsc --noEmit`.
+Runs `tsc --noEmit --runExternalCode`. Component files (`.astro`) are type-checked through the `@astrojs/ts-content-mapper` content mapper configured in `tsconfig.json`; the flag opts in to running it.
 
 ## Common Flags
 

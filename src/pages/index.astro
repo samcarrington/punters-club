@@ -1,6 +1,7 @@
 ---
 import HomeHero from "../components/HomeHero.astro";
 import LatestShow from "../components/LatestShow.astro";
+import Panel from "../components/Panel.astro";
 import PlaylistGrid from "../components/PlaylistGrid.astro";
 import ShowArchive from "../components/ShowArchive.astro";
 import nextShowResult from "../data/next-show.generated.json";
@@ -38,27 +39,81 @@ const nextShowStructuredData =
 ---
 
 <PuntersLayout title={SITE.homeTitle}>
-  <script type="application/ld+json" set:html={serializeJsonLd(structuredData)} />
+  <script
+    type="application/ld+json"
+    set:html={serializeJsonLd(structuredData)}
+  />
   {nextShowStructuredData && (
-    <script type="application/ld+json" set:html={serializeJsonLd(nextShowStructuredData)} />
+    <script
+      type="application/ld+json"
+      set:html={serializeJsonLd(nextShowStructuredData)}
+    />
   )}
   <HomeHero />
-  <section id="latest-show" class="band band-latest" aria-labelledby="latest-title">
+  <section
+    id="latest-show"
+    class="band band-latest"
+    aria-labelledby="latest-title"
+  >
     <header class="band-header">
-      <h2 id="latest-title">Latest show</h2>
+      <h2 id="latest-title" class="band-title">Latest show</h2>
       <p class="band-note">New episodes are posted after broadcast.</p>
     </header>
     <div class="band-content">
       {latestShow && <LatestShow show={latestShow} />}
     </div>
   </section>
-  <section id="archive" class="panel" aria-labelledby="archive-title">
+  <Panel as="section" id="archive" aria-labelledby="archive-title">
     <h2 id="archive-title">Archive shows</h2>
     <ShowArchive shows={archiveShows} />
-  </section>
-  <section id="playlists" class="panel panel-flush" aria-labelledby="playlist-title">
+  </Panel>
+  <Panel
+    as="section"
+    id="playlists"
+    flush
+    aria-labelledby="playlist-title"
+  >
     <h2 id="playlist-title">Playlists</h2>
-    <p class="panel-note">Not all our choices make it to the show, and sometimes we just want to share what we're listening to.</p>
+    <p class="panel-note">
+      Not all our choices make it to the show, and sometimes we just want to
+      share what we're listening to.
+    </p>
     <PlaylistGrid playlists={playlists} />
-  </section>
+  </Panel>
 </PuntersLayout>
+
+<style>
+  .panel-note {
+    margin: 0 0 var(--space-lg);
+    color: var(--color-ink-muted);
+  }
+
+  .band-latest {
+    padding-block: var(--space-3xl);
+    background: var(--color-paper-3);
+    border-top: var(--rule-thin) solid var(--color-rule);
+    border-bottom: var(--rule-thin) solid var(--color-rule);
+    display: grid;
+    gap: var(--space-xl);
+  }
+
+  .band-title {
+    font-size: var(--text-3xl);
+    margin-bottom: var(--space-sm);
+    letter-spacing: -0.02em;
+  }
+
+  .band-note {
+    margin: 0;
+    color: var(--color-ink-muted);
+    font-size: var(--text-lg);
+  }
+
+  @media (min-width: 920px) {
+    .band-latest {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+      align-items: center;
+      gap: var(--space-4xl);
+    }
+  }
+</style>

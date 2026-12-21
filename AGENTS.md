@@ -13,7 +13,7 @@
 - Production build: `pnpm run build` (`astro build` only - does not call live third-party APIs).
 - Refresh generated Mixcloud/Spotify/Tidal metadata locally: `pnpm run enrich` (or the individual `pnpm run enrich:shows` / `enrich:playlists` / `enrich:next-show` scripts).
 - Preview the built site: `pnpm run preview`.
-- Typecheck: `pnpm run typecheck` (`tsc --noEmit`).
+- Typecheck: `pnpm run typecheck` (`tsc --noEmit --runExternalCode`). TypeScript 7.1+ checks `.astro` files via `@astrojs/ts-content-mapper` (registered under `contentMappers` in `tsconfig.json`); `--runExternalCode` is required to opt in to running it.
 - Lint (formatting, lint rules, import order via Biome): `pnpm run lint`; auto-fix safe issues with `pnpm run lint:fix`.
 
 ## Data flow and generated files

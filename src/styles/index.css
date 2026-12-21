@@ -1,2 +1,4 @@
+@import "./layers.css";
 @import "./tokens.css";
-@import "./global.css";
+@import "./base.css";
+@import "./primitives.css" layer(primitives);

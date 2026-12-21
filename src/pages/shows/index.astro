@@ -1,5 +1,6 @@
 ---
 import ArchiveIndexItem from "../../components/ArchiveIndexItem.astro";
+import ExternalLink from "../../components/ExternalLink.astro";
 import generatedShowsData from "../../data/shows.generated.json";
 import PuntersLayout from "../../layouts/PuntersLayout.astro";
 import { RADIO_WATERS, SITE } from "../../lib/constants";
@@ -34,10 +35,10 @@ const jsonLd = buildShowListStructuredData(shows, { pageUrl: canonicalUrl });
 
   <div class="band">
     <header class="archive-masthead">
-      <h1>The Archive</h1>
+      <h1 class="archive-title">The Archive</h1>
       <div class="archive-masthead-copy">
-        <p>It started with a family broadcast in support of Awamu, and turned into a regular show. We're very happy being part of the <a href={RADIO_WATERS.url} rel="noopener" target="_blank">Radio Waters</a> Community.</p>
-        <p>Dig through every episode of The Punters' Club. Find what you missed, revisit the ones you loved, and check-out the tracklist if we have it.</p>
+        <p class="archive-masthead-text">It started with a family broadcast in support of Awamu, and turned into a regular show. We're very happy being part of the <ExternalLink href={RADIO_WATERS.url} icon={false} inline={false}>Radio Waters</ExternalLink> Community.</p>
+        <p class="archive-masthead-text">Dig through every episode of The Punters' Club. Find what you missed, revisit the ones you loved, and check-out the tracklist if we have it.</p>
       </div>
     </header>
 
@@ -112,7 +113,7 @@ const jsonLd = buildShowListStructuredData(shows, { pageUrl: canonicalUrl });
     gap: var(--space-xl);
   }
 
-  .archive-masthead h1 {
+  .archive-title {
     font-size: clamp(var(--text-3xl), 8vw, var(--text-4xl));
     letter-spacing: -0.02em;
     color: var(--color-ink);
@@ -128,17 +129,10 @@ const jsonLd = buildShowListStructuredData(shows, { pageUrl: canonicalUrl });
     color: var(--color-ink-muted);
   }
 
-  .archive-masthead-copy p {
+  .archive-masthead-text {
     margin-block-start: 0;
     margin-block-end: 0;
     padding: 0;
-  }
-
-  @media (min-width: 769px) {
-    .archive-masthead {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
-      align-items: start;
-    }
   }
 
   .archive-toolbar {
@@ -151,14 +145,6 @@ const jsonLd = buildShowListStructuredData(shows, { pageUrl: canonicalUrl });
     border-bottom: var(--rule-thin) solid var(--color-rule);
     background: color-mix(in oklch, var(--color-paper) 95%, transparent);
     backdrop-filter: blur(12px) saturate(140%);
-  }
-
-  @media (min-width: 769px) {
-    .archive-toolbar {
-      position: sticky;
-      top: calc(var(--space-md) + 4rem);
-      z-index: 9;
-    }
   }
 
   .archive-count {
@@ -222,5 +208,18 @@ const jsonLd = buildShowListStructuredData(shows, { pageUrl: canonicalUrl });
   .archive-index-list {
     display: flex;
     flex-direction: column;
+  }
+
+  @media (min-width: 769px) {
+    .archive-masthead {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+      align-items: start;
+    }
+
+    .archive-toolbar {
+      position: sticky;
+      top: calc(var(--space-md) + 4rem);
+      z-index: 9;
+    }
   }
 </style>

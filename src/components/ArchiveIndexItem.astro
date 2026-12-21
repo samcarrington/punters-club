@@ -2,7 +2,7 @@
 import { Image } from "astro:assets";
 import { SITE } from "../lib/constants";
 import type { Show } from "../lib/mixcloud";
-import GenrePill from "./GenrePill.astro";
+import GenreList from "./GenreList.astro";
 
 interface Props {
   show: Show;
@@ -32,11 +32,7 @@ const sortDate = Number.isFinite(time) ? String(time) : "";
     <h2 class="archive-index-title">{show.title}</h2>
     {description && <div class="archive-index-desc">{description}</div>}
 
-    {show.tags && show.tags.length > 0 && (
-      <div class="archive-index-tags" aria-label="Genres">
-        {show.tags.map((tag) => <GenrePill variant="index">{tag.name}</GenrePill>)}
-      </div>
-    )}
+    <GenreList class="archive-index-tags" tags={show.tags} variant="index" />
   </div>
 
   <div class="archive-index-meta">
@@ -70,21 +66,6 @@ const sortDate = Number.isFinite(time) ? String(time) : "";
 
   .archive-index-item:hover {
     background-color: var(--color-paper-2);
-  }
-
-  @media (min-width: 600px) {
-    .archive-index-item {
-      grid-template-columns: 8rem minmax(0, 1fr) minmax(120px, auto);
-      align-items: start;
-      gap: var(--space-xl);
-    }
-  }
-
-  @media (min-width: 920px) {
-    .archive-index-item {
-      grid-template-columns: 10rem minmax(0, 2fr) 3rem minmax(120px, auto);
-      gap: var(--space-2xl);
-    }
   }
 
   .archive-index-artwork {
@@ -135,9 +116,6 @@ const sortDate = Number.isFinite(time) ? String(time) : "";
   }
 
   .archive-index-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-2xs);
     margin-top: var(--space-sm);
   }
 
@@ -149,7 +127,25 @@ const sortDate = Number.isFinite(time) ? String(time) : "";
     color: var(--color-ink-muted);
   }
 
+  .archive-index-meta-val {
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-ink);
+  }
+
+  .archive-index-meta-label {
+    font-size: 0.75em;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    opacity: 0.7;
+  }
+
   @media (min-width: 600px) {
+    .archive-index-item {
+      grid-template-columns: 8rem minmax(0, 1fr) minmax(120px, auto);
+      align-items: start;
+      gap: var(--space-xl);
+    }
+
     .archive-index-meta {
       flex-direction: column;
       align-items: flex-end;
@@ -159,6 +155,11 @@ const sortDate = Number.isFinite(time) ? String(time) : "";
   }
 
   @media (min-width: 920px) {
+    .archive-index-item {
+      grid-template-columns: 10rem minmax(0, 2fr) 3rem minmax(120px, auto);
+      gap: var(--space-2xl);
+    }
+
     .archive-index-meta {
       flex-direction: row;
       align-items: start;
@@ -173,17 +174,5 @@ const sortDate = Number.isFinite(time) ? String(time) : "";
       flex-direction: column;
       gap: var(--space-2xs);
     }
-  }
-
-  .archive-index-meta-val {
-    font-weight: var(--font-weight-semibold);
-    color: var(--color-ink);
-  }
-
-  .archive-index-meta-label {
-    font-size: 0.75em;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    opacity: 0.7;
   }
 </style>

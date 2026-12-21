@@ -1,14 +1,15 @@
 ---
 import { Icon } from "astro-icon/components";
+import Button from "./Button.astro";
 ---
 
 <aside data-cookie-consent class="cookie-consent" hidden aria-live="polite" aria-label="Cookie preferences">
-  <p>
+  <p class="cookie-consent-message">
     We use cookies to see what's working, and improve your experience.
   </p>
-  <div>
-    <button type="button" data-cookie-consent-allow class="btn btn-primary">Allow</button>
-    <button type="button" data-cookie-consent-deny class="btn btn-secondary">Deny</button>
+  <div class="cookie-consent-actions">
+    <Button data-cookie-consent-allow>Allow</Button>
+    <Button variant="secondary" data-cookie-consent-deny>Deny</Button>
   </div>
 </aside>
 
@@ -254,22 +255,14 @@ import { Icon } from "astro-icon/components";
     gap: var(--space-md);
   }
 
-  @media (min-width: 600px) {
-    .cookie-consent {
-      flex-direction: row;
-      align-items: center;
-      justify-content: space-between;
-      padding: var(--space-md) var(--space-xl);
-    }
-  }
 
-  .cookie-consent p {
+  .cookie-consent-message {
     margin: 0;
     font-size: var(--text-sm);
     color: var(--color-ink);
   }
 
-  .cookie-consent div {
+  .cookie-consent-actions {
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-sm);
@@ -316,5 +309,14 @@ import { Icon } from "astro-icon/components";
   .cookie-preferences:focus-visible {
     outline: var(--rule-thick) solid var(--color-focus);
     outline-offset: -2px;
+  }
+
+  @media (min-width: 600px) {
+    .cookie-consent {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      padding: var(--space-md) var(--space-xl);
+    }
   }
 </style>

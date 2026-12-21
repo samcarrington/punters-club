@@ -1,6 +1,6 @@
 ---
-import { Icon } from "astro-icon/components";
 import type { Show } from "../lib/mixcloud";
+import ExternalLink from "./ExternalLink.astro";
 import MixcloudWidget from "./MixcloudWidget.astro";
 
 export interface Props {
@@ -13,10 +13,46 @@ const { show } = Astro.props;
 <article class="feature-card">
   <div class="feature-card-body">
     <div class="feature-card-info">
-      <h3>{show.title}</h3>
-      <p>{show.description || 'Latest Mixcloud broadcast.'}</p>
+      <h3 class="feature-card-title">{show.title}</h3>
+      <p class="feature-card-desc">{show.description || 'Latest Mixcloud broadcast.'}</p>
     </div>
     <MixcloudWidget show={show} />
-    <a href={show.url} target="_blank" rel="noreferrer" class="link-external">Open on Mixcloud<span class="sr-only"> (opens in new tab)</span> <Icon height=".8em" name="gridicons:external" /></a>
+    <ExternalLink href={show.url}>Open on Mixcloud</ExternalLink>
   </div>
 </article>
+
+<style>
+  .feature-card {
+    background: var(--color-paper);
+    border: var(--rule-thin) solid var(--color-accent);
+    border-radius: var(--radius-sm);
+    padding: var(--space-lg);
+    display: block;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .feature-card-body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+  }
+
+  .feature-card-title {
+    font-size: var(--text-2xl);
+    margin-bottom: var(--space-xs);
+    color: var(--color-ink);
+  }
+
+  .feature-card-desc {
+    margin: 0;
+    color: var(--color-ink-muted);
+    font-size: var(--text-md);
+  }
+
+  @media (min-width: 415px) {
+    .feature-card {
+      padding: var(--space-xl);
+    }
+  }
+</style>

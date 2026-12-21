@@ -1,6 +1,7 @@
 ---
 import { Icon } from "astro-icon/components";
 import { SITE } from "../lib/constants";
+import Button from "./Button.astro";
 import SiteSearch from "./SiteSearch.astro";
 ---
 <header class="site-header">
@@ -22,11 +23,11 @@ import SiteSearch from "./SiteSearch.astro";
     </div>
     <div class="nav-disclosure" id="primary-nav-links" data-nav-disclosure>
       <div class="nav-links">
-        <a href={SITE.showsPath}>Archive</a>
-        <a href={SITE.playlistsHash}>Playlists</a>
-        <a href={SITE.aboutHash}>About</a>
+        <a class="nav-link" href={SITE.showsPath}>Archive</a>
+        <a class="nav-link" href={SITE.playlistsHash}>Playlists</a>
+        <a class="nav-link" href={SITE.aboutHash}>About</a>
       </div>
-      <a class="btn btn-primary" href={SITE.latestShowHash}>Listen now</a>
+      <Button href={SITE.latestShowHash}>Listen now</Button>
     </div>
   </nav>
 </header>
@@ -140,7 +141,7 @@ import SiteSearch from "./SiteSearch.astro";
     display: none;
   }
 
-  .nav-links a {
+  .nav-link {
     text-decoration: none;
     font-size: var(--text-xs);
     font-weight: var(--font-weight-semibold);
@@ -148,13 +149,13 @@ import SiteSearch from "./SiteSearch.astro";
     white-space: nowrap;
   }
 
-  .nav-links a:hover,
-  .nav-links a:focus-visible {
+  .nav-link:hover,
+  .nav-link:focus-visible {
     color: var(--color-ink);
     text-decoration-color: transparent;
   }
 
-  .nav-disclosure :where(.btn) {
+  .nav-disclosure :where(:global(.btn)) {
     align-self: flex-start;
   }
 
@@ -174,7 +175,7 @@ import SiteSearch from "./SiteSearch.astro";
       font-size: var(--text-md);
     }
 
-    .nav-links a {
+    .nav-link {
       font-size: var(--text-sm);
     }
   }
@@ -210,7 +211,7 @@ import SiteSearch from "./SiteSearch.astro";
       border-top: none;
     }
 
-    .nav-disclosure :where(.btn) {
+    .nav-disclosure :where(:global(.btn)) {
       grid-column: 4;
       grid-row: 1;
       align-self: center;

@@ -1,0 +1,100 @@
+@layer reset {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      /* biome-ignore-start lint/complexity/noImportantStyles: need override for reduced motion */
+      animation-duration: var(--dur-fast) !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: var(--dur-fast) !important;
+      scroll-behavior: auto !important;
+      /* biome-ignore-end lint/complexity/noImportantStyles: need override for reduced motion */
+    }
+  }
+}
+
+@layer base {
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+    overflow-x: clip;
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-body), sans-serif;
+    font-weight: var(--font-weight-body);
+    font-size: var(--text-md);
+    line-height: 1.55;
+  }
+
+  a {
+    color: var(--color-accent);
+    text-decoration-color: var(--color-accent);
+    text-underline-offset: 0.16em;
+    transition:
+      color var(--dur-mid) var(--ease-in-out),
+      text-decoration-color var(--dur-mid) var(--ease-in-out),
+      text-underline-offset var(--dur-fast) var(--ease-out);
+  }
+
+  a:hover {
+    color: color-mix(
+      in oklch,
+      var(--color-accent) 70%,
+      var(--color-accent-alt)
+    );
+    text-decoration-color: color-mix(
+      in oklch,
+      var(--color-accent) 70%,
+      var(--color-accent-alt)
+    );
+  }
+
+  a:focus-visible {
+    outline: var(--rule-thick) solid var(--color-focus);
+    outline-offset: var(--space-2xs);
+  }
+
+  main {
+    width: min(var(--content-max-width), calc(100% - (2 * var(--space-md))));
+    margin: var(--space-xl) auto var(--space-2xl);
+    display: grid;
+    gap: var(--space-2xl);
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display), sans-serif;
+    font-weight: var(--font-weight-title);
+    font-style: normal;
+    margin: 0;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  h1 {
+    font-size: var(--text-2xl);
+    line-height: 1.02;
+    max-width: 20ch;
+  }
+
+  @media (min-width: 376px) {
+    h1 {
+      font-size: clamp(var(--text-2xl), 7vw, var(--text-4xl));
+    }
+  }
+
+  @media (min-width: 769px) {
+    main {
+      margin-top: var(--space-3xl);
+    }
+  }
+}

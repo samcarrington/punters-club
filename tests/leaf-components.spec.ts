@@ -59,3 +59,45 @@ test("playlist hover styles still apply to the card and its call to action", asy
   );
   await expect(card).not.toHaveCSS("border-top-color", initialBorder);
 });
+
+test("injected playlist icons retain their scoped sizing", async ({ page }) => {
+  await page.goto("/");
+  const icon = page.locator(".platform-icon").first();
+  const svg = icon.locator("svg");
+  await svg.evaluate((element) => element.setAttribute("viewBox", "0 0 24 48"));
+  await expect(svg).toHaveCSS("display", "block");
+  const dimensions = await icon.evaluate((element) => {
+    const child = element.querySelector("svg");
+    if (!child) throw new Error("Missing playlist icon");
+    return {
+      container: element.getBoundingClientRect().height,
+      icon: child.getBoundingClientRect().height,
+    };
+  });
+  expect(dimensions.icon).toBeCloseTo(dimensions.container, 1);
+});
+
+test("panels and buttons preserve their markup and attributes", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const archive = page.locator("section#archive.panel");
+  const playlists = page.locator("section#playlists.panel.panel-flush");
+  await expect(archive).toHaveAttribute("aria-labelledby", "archive-title");
+  await expect(playlists).toHaveAttribute("aria-labelledby", "playlist-title");
+  await expect(archive.locator("h2")).toHaveCSS("margin-bottom", "16px");
+  await expect(
+    page.getByRole("link", { name: "Play latest show" }),
+  ).toHaveAttribute("href", "/#latest-show");
+  const deny = page.locator("button[data-cookie-consent-deny]");
+  await expect(deny).toHaveAttribute("type", "button");
+  await deny.click();
+  await expect(page.locator("[data-cookie-consent]")).toBeHidden();
+
+  await page.goto("/shows/punters-club-easter-weekend-on-radio-waters/");
+  await expect(page.locator("div.show-detail-tracklist.panel")).toBeVisible();
+  await expect(page.locator(".show-detail-tracklist h2")).toHaveCSS(
+    "margin-bottom",
+    "16px",
+  );
+});
