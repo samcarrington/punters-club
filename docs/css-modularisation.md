@@ -184,6 +184,9 @@ Astro scoped component styles are **unlayered**, so they automatically override 
 
 Each step should leave `pnpm run build`, `pnpm run lint`, `pnpm test` and `pnpm test:hero` green and the pages visually unchanged. Compare screenshots at 375, 414, 768, 769 and 1280 px.
 
+Steps 0 and 1 are implemented. The tablet breakpoint is now 769 px throughout;
+at exactly 768 px the archive masthead and show title use their mobile layouts.
+
 0. **Quick wins (no restructure):**
    - Delete the dead scoped rule in `[slug].astro`.
    - Merge the two `.hero` blocks.

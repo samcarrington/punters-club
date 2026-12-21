@@ -31,8 +31,7 @@ a:not(.btn) {
     text-underline-offset var(--dur-fast) var(--ease-out);
 }
 
-a:not(.btn):hover,
-a:not(.btn).is-hover {
+a:not(.btn):hover {
   color: color-mix(in oklch, var(--color-accent) 70%, var(--color-accent-alt));
   text-decoration-color: color-mix(
     in oklch,
@@ -41,8 +40,7 @@ a:not(.btn).is-hover {
   );
 }
 
-a:not(.btn):focus-visible,
-a:not(.btn).is-focus {
+a:not(.btn):focus-visible {
   outline: var(--rule-thick) solid var(--color-focus);
   outline-offset: var(--space-2xs);
 }
@@ -173,6 +171,8 @@ main {
 }
 
 .hero {
+  display: grid;
+  gap: var(--space-2xl);
   padding: var(--space-xl) var(--space-md);
   border: var(--rule-thin) solid var(--color-rule);
   border-radius: var(--radius-lg);
@@ -259,19 +259,16 @@ h1 {
   color: var(--color-ink);
 }
 
-.btn-primary:hover,
-.btn-primary.is-hover {
+.btn-primary:hover {
   background: var(--color-accent-alt);
 }
 
-.btn:focus-visible,
-.btn.is-focus {
+.btn:focus-visible {
   outline: var(--rule-thick) solid var(--color-focus);
   outline-offset: var(--space-2xs);
 }
 
-.btn[disabled],
-.btn.is-disabled {
+.btn[disabled] {
   background: var(--color-paper-3);
   color: var(--color-ink-muted);
   cursor: not-allowed;
@@ -332,8 +329,7 @@ h1 {
   border-radius: calc(var(--radius-sm) - 2px);
 }
 
-.archive-artwork,
-.feature-artwork {
+.archive-artwork {
   object-fit: cover;
 }
 
@@ -473,9 +469,7 @@ h1 {
 }
 
 .archive-grid a:hover,
-.archive-grid a.is-hover,
 .archive-more-button:hover,
-.archive-more-button.is-hover,
 .playlist-grid a:hover .playlist-card {
   border-color: var(--color-accent);
 }
@@ -522,9 +516,7 @@ h1 {
 }
 
 .archive-grid :where(.archive-profile-link):hover,
-.archive-grid :where(.archive-profile-link).is-hover,
-.archive-more-button:hover,
-.archive-more-button.is-hover {
+.archive-more-button:hover {
   border-color: var(--color-accent-alt);
   background: color-mix(
     in oklch,
@@ -811,24 +803,12 @@ h1 {
     scroll-behavior: auto !important;
     /* biome-ignore-end lint/complexity/noImportantStyles: need override for reduced motion */
   }
-
-  .btn:hover,
-  .btn.is-hover,
-  .archive-grid a:hover,
-  .archive-grid a.is-hover {
-    transform: none;
-  }
 }
 
 /* Hallmark · component: next-show hero insert · genre: atmospheric · theme: existing-token system
  * states: upcoming · guest · named-show · empty · hover · focus
  * contrast: pass (token-bound)
  */
-.hero {
-  display: grid;
-  gap: var(--space-2xl);
-}
-
 .hero-next-show-rail {
   min-width: 0;
 }
@@ -1044,7 +1024,7 @@ h1 {
   gap: var(--space-xl);
 }
 
-@media (min-width: 768px) {
+@media (min-width: 769px) {
   .show-detail-title {
     font-size: var(--text-4xl);
   }
@@ -1136,7 +1116,7 @@ h1 {
   padding: 0;
 }
 
-@media (min-width: 768px) {
+@media (min-width: 769px) {
   .archive-masthead {
     grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
     align-items: start;
@@ -1242,7 +1222,7 @@ h1 {
   grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
   padding-left: var(--space-md);
-  background: white;
+  background: var(--color-overlay-field);
 }
 
 .site-search-control:focus-within {
@@ -1277,7 +1257,7 @@ h1 {
   border: 0;
   padding-inline: var(--space-md);
   background: transparent;
-  color: oklch(43% 0.16 326);
+  color: var(--color-overlay-accent);
   font: inherit;
   font-size: var(--text-sm);
   font-weight: var(--font-weight-semibold);
@@ -1353,7 +1333,7 @@ h1 {
 }
 
 .site-search-show-list a {
-  color: oklch(43% 0.16 326);
+  color: var(--color-overlay-accent);
   font-weight: var(--font-weight-semibold);
 }
 
@@ -1370,7 +1350,8 @@ h1 {
     margin: 5.25rem auto auto;
     border: var(--rule-thin) solid var(--color-overlay-rule);
     border-radius: var(--radius-lg);
-    box-shadow: 0 1.5rem 5rem color-mix(in oklch, black 38%, transparent);
+    box-shadow: 0 1.5rem 5rem
+      color-mix(in oklch, var(--color-overlay-shadow) 38%, transparent);
   }
 
   .site-search-panel {
@@ -1480,8 +1461,7 @@ h1 {
     padding-inline var(--dur-fast) var(--ease-out);
 }
 
-.archive-index-item:hover,
-.archive-index-item.is-hover {
+.archive-index-item:hover {
   background-color: var(--color-paper-2);
 }
 

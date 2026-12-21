@@ -1,7 +1,4 @@
 ---
-import "../../styles/global.css";
-import "../../styles/tokens.css";
-
 import MixcloudWidget from "../../components/MixcloudWidget.astro";
 import generatedShowsData from "../../data/shows.generated.json";
 import PuntersLayout from "../../layouts/PuntersLayout.astro";
@@ -103,9 +100,3 @@ const description = show.description || SITE.showDetailDescription;
     </div>
   </article>
 </PuntersLayout>
-
-<style>
-  .mixcloud-widget {
-    background: transparent;
-  }
-</style>

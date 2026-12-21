@@ -15,6 +15,9 @@
   --color-overlay-ink: oklch(22% 0.035 280);
   --color-overlay-ink-muted: oklch(43% 0.03 280);
   --color-overlay-rule: oklch(81% 0.025 280);
+  --color-overlay-accent: oklch(43% 0.16 326);
+  --color-overlay-field: white;
+  --color-overlay-shadow: black;
 
   --content-max-width: 72rem;
   --content-half-width: calc(var(--content-max-width) / 2);
