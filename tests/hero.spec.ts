@@ -108,6 +108,24 @@ test("mobile reduced motion and context loss leave the static hero usable", asyn
   ).toBeVisible();
 });
 
+for (const [width, sideBySide] of [
+  [919, false],
+  [920, true],
+] as const) {
+  test(`hero and next-show rail keep their layout at ${width}px`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/");
+    const content = await page.locator(".hero-content").boundingBox();
+    const rail = await page.locator(".hero-next-show-rail").boundingBox();
+    if (!content || !rail) throw new Error("Missing hero content or rail");
+    if (sideBySide)
+      expect(rail.x).toBeGreaterThanOrEqual(content.x + content.width);
+    else expect(rail.y).toBeGreaterThanOrEqual(content.y + content.height);
+  });
+}
+
 test("shader preserves its appearance and copy contrast across the colour cycle", async ({
   page,
 }) => {
