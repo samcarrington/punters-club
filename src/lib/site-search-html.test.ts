@@ -23,14 +23,11 @@ describe("global site search markup", () => {
   });
 
   it("renders the track title first and emphasises it above the artist", async () => {
-    const [search, styles] = await Promise.all([
-      readSource("src/components/SiteSearch.astro"),
-      readSource("src/styles/global.css"),
-    ]);
+    const search = await readSource("src/components/SiteSearch.astro");
 
     expect(search).toContain("record.append(title, artist)");
-    expect(styles).toMatch(
-      /\.site-search-track-title\s*{[^}]*font-weight:\s*var\(--font-weight-title\)/s,
+    expect(search).toMatch(
+      /:global\(\.site-search-track-title\)\s*{[^}]*font-weight:\s*var\(--font-weight-title\)/s,
     );
   });
 

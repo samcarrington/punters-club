@@ -184,8 +184,9 @@ Astro scoped component styles are **unlayered**, so they automatically override 
 
 Each step should leave `pnpm run build`, `pnpm run lint`, `pnpm test` and `pnpm test:hero` green and the pages visually unchanged. Compare screenshots at 375, 414, 768, 769 and 1280 px.
 
-Steps 0, 1 and 2 are complete. The tablet breakpoint is now 769 px throughout;
+Steps 0–3 are complete. The tablet breakpoint is now 769 px throughout;
 at exactly 768 px the archive masthead and show title use their mobile layouts.
+Search-trigger rules shared with the navigation remain global until step 4.
 
 0. **Complete — quick wins (no restructure):**
    - Delete the dead scoped rule in `[slug].astro`.
@@ -195,7 +196,7 @@ at exactly 768 px the archive masthead and show title use their mobile layouts.
    - Align the 768/769 breakpoint and the `matchMedia` call.
 1. **Complete — single entry point:** create `styles/index.css`, import it once in `PuntersLayout.astro`, and remove the per-page imports. Fixes the import order and the "new page forgets CSS" risk.
 2. **Complete — leaf components first** (no children, few dependencies): `CookieConsent`, `AppFooter`, `PlaylistGrid` (merge its split rules), `NextShow` (merge `.next-show-poster`), `MixcloudWidget` (add a `transparent` or variant prop and drop the page override).
-3. **`SiteSearch`:** the largest block (about 320 lines). Use `:global()` for script-generated rows. Update `site-search-html.test.ts` to read the component file.
+3. **Complete — `SiteSearch`:** the largest block (about 320 lines). Use `:global()` for script-generated rows. Update `site-search-html.test.ts` to read the component file.
 4. **`AppHeader` / nav:** collect the base rule and its three breakpoint overrides in one place.
 5. **`HomeHero`:** fold the global `.hero*` rules into the existing scoped block. Keep the Playwright-tested class names.
 6. **`ShowArchive` + `GenrePill`:** extract the pill, remove the cross-component override, and keep `.has-js` behaviour component-scoped via `:global(.has-js)`.
