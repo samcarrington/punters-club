@@ -1,5 +1,6 @@
 ---
 import MixcloudWidget from "../../components/MixcloudWidget.astro";
+import Tracklist from "../../components/Tracklist.astro";
 import generatedShowsData from "../../data/shows.generated.json";
 import PuntersLayout from "../../layouts/PuntersLayout.astro";
 import { SITE } from "../../lib/constants";
@@ -24,8 +25,6 @@ export interface Props {
 }
 
 const { show } = Astro.props;
-type TracklistItem = NonNullable<Show["tracklist"]>[number];
-
 const canonicalUrl = new URL(
   `${SITE.showsPath}${show.slug}/`,
   Astro.site?.toString() ?? SITE.url,
@@ -77,26 +76,81 @@ const description = show.description || SITE.showDetailDescription;
     </header>
 
     <div class="show-detail-body band">
-      <div class="show-detail-tracklist panel">
-        <h2>Tracklist</h2>
-        {show.tracklist && show.tracklist.length > 0 ? (
-          <ul class="tracklist-list">
-            {show.tracklist.map((track: TracklistItem) => (
-              <li class="tracklist-item">
-                <span class="track-position">{track.position}</span>
-                <span class="track-info">
-                  <span class="track-title">{track.title}</span>
-                  <span class="track-artist">{track.artist}</span>
-                </span>
-              </li>
-            ))}
-          </ul>
-        ) : (
-          <div class="tracklist-empty">
-            <p>No tracklist available for this show (yet). Dive in and enjoy the surprise!</p>
-          </div>
-        )}
-      </div>
+      <Tracklist tracks={show.tracklist} />
     </div>
   </article>
 </PuntersLayout>
+
+<style>
+  /* Detail Page */
+  .show-detail {
+    padding-block: var(--space-lg) var(--space-lg);
+  }
+
+  .show-detail-header {
+    margin-bottom: var(--space-2xl);
+  }
+
+  .show-detail-back {
+    margin-bottom: var(--space-lg);
+  }
+
+  .show-detail-title {
+    font-size: var(--text-3xl);
+    line-height: 1.1;
+    margin-bottom: var(--space-sm);
+    text-wrap-style: pretty;
+  }
+
+  .show-detail-meta {
+    color: var(--color-accent);
+    font-size: var(--text-lg);
+    font-weight: var(--font-weight-semibold);
+  }
+
+  .show-detail-listens {
+    color: var(--color-ink-muted);
+    font-weight: normal;
+  }
+
+  .show-detail-body {
+    display: grid;
+    gap: var(--space-xl);
+  }
+
+  @media (min-width: 769px) {
+    .show-detail-title {
+      font-size: var(--text-4xl);
+    }
+  }
+
+  /* Show Detail Masthead */
+  .show-detail-masthead {
+    display: grid;
+    gap: var(--space-xl);
+    grid-template-columns: minmax(0, 1fr);
+    margin-bottom: var(--space-2xl);
+  }
+
+  @media (min-width: 920px) {
+    .show-detail-masthead {
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+      align-items: start;
+      gap: var(--space-2xl);
+    }
+  }
+
+  .show-detail-info {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .show-detail-desc {
+    margin-top: var(--space-lg);
+    margin-bottom: 0;
+    font-size: var(--text-lg);
+    color: var(--color-ink-muted);
+    line-height: 1.6;
+    max-width: 60ch;
+  }
+</style>

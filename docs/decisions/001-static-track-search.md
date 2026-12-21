@@ -17,6 +17,7 @@ Introducing interactivity creates two independent choices: where filtering runs 
 ## Decision
 
 Generate `/api/tracks.json` as an Astro static endpoint during `astro build`. Build its typed payload from `shows.generated.json`, grouping case-insensitive duplicate artist/title pairs and including stable internal show links.
+Matching also normalizes diacritics, whitespace and common apostrophe variants; the first occurrence supplies the displayed artist and title.
 
 Add an Astro component with a bundled, framework-free TypeScript script. It lazily fetches the static endpoint on first interaction and performs normalized, ranked filtering in the browser. The server-rendered archive remains complete without JavaScript; only search enhancement depends on JavaScript.
 

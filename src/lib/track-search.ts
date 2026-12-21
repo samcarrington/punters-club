@@ -18,12 +18,14 @@ export type TrackSearchResponse = {
 };
 
 const combiningMarks = /\p{M}/gu;
+const apostrophes = /[\u2018\u2019\u02bc]/g;
 const whitespace = /\s+/g;
 
 export const normalizeSearchText = (value: string): string =>
   value
     .normalize("NFKD")
     .replace(combiningMarks, "")
+    .replace(apostrophes, "'")
     .toLocaleLowerCase("en-GB")
     .replace(whitespace, " ")
     .trim();

@@ -184,7 +184,7 @@ Astro scoped component styles are **unlayered**, so they automatically override 
 
 Each step should leave `pnpm run build`, `pnpm run lint`, `pnpm test` and `pnpm test:hero` green and the pages visually unchanged. Compare screenshots at 375, 414, 768, 769 and 1280 px.
 
-Steps 0–6 are complete. The tablet breakpoint is now 769 px throughout;
+Steps 0–7 are complete. The tablet breakpoint is now 769 px throughout;
 at exactly 768 px the archive masthead and show title use their mobile layouts.
 The menu and search buttons share a global `.nav-control` primitive.
 
@@ -200,7 +200,7 @@ The menu and search buttons share a global `.nav-control` primitive.
 4. **Complete — `AppHeader` / nav:** collect the base rule and its breakpoint overrides in one place.
 5. **Complete — `HomeHero`:** fold the global `.hero*` rules into the existing scoped block. Keep the Playwright-tested class names.
 6. **Complete — `ShowArchive` + `GenrePill`:** extract the pill, remove the cross-component override, and keep `.has-js` behaviour component-scoped via `:global(.has-js)`.
-7. **Page-level styles:** move archive index and show detail CSS into `shows/index.astro` and `shows/[slug].astro`, or extract `ArchiveIndexItem` / `Tracklist`.
+7. **Complete — page-level styles:** move archive index and show detail CSS into `shows/index.astro` and `shows/[slug].astro`, and extract `ArchiveIndexItem` and `Tracklist` with their own styles.
 8. **Layer the remainder:** split what's left of `global.css` into `base.css` and `primitives.css` under `@layer`, then delete `global.css`.
 
 Expected end state: about 300 lines of global CSS (tokens, base, primitives). Every other rule lives next to its markup.
