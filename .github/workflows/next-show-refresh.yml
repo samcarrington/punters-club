@@ -28,6 +28,7 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: Enrich next show
+        shell: bash
         run: pnpm run enrich:next-show 2>&1 | tee /tmp/next-show.log
 
       - name: Open PR on change
@@ -35,7 +36,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           BRANCH: bot/next-show
         run: |
-          git add src/data/next-show.generated.json
+          git add -A -- 'src/data/next-show*'
 
           if git diff --cached --quiet; then
             echo "No next-show changes to publish."

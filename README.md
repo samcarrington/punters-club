@@ -63,6 +63,8 @@ pnpm run enrich    # runs enrich:shows, enrich:playlists, enrich:next-show in se
 - `pnpm run enrich` updates:
   - `src/data/shows.generated.json` from Mixcloud API data
   - `src/data/playlists.generated.json` from Spotify oEmbed data
+  - `src/data/next-show.generated.json` and the optional `src/data/next-show.poster.webp` from Radio Waters
+- The next-show refresh saves the poster locally; Astro generates responsive WebP variants at build time without fetching it again. If the poster download fails, a saved image is reused only for the same source URL; otherwise the next show is shown without a poster and the next refresh retries.
 - Enrichment falls back to previous generated data or source-only data when external fetches fail, and logs a warning with context when it does.
 - Generated JSON is committed to the repo and kept fresh by scheduled GitHub Actions (`.github/workflows/shows-refresh.yml` and `.github/workflows/next-show-refresh.yml`), which open a PR when the data changes. The production build (`pnpm run build`) never calls Mixcloud/Spotify/Tidal/Tribe Events itself, so deploys aren't affected by unrelated upstream outages and rebuilding an old commit reproduces the same output.
 

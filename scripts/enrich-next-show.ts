@@ -8,9 +8,11 @@ import {
   type TribeEvent,
 } from "../src/lib/next-show";
 import { readJson, writeJson } from "./lib/enrich-utils";
+import { refreshNextShowPoster } from "./lib/next-show-poster";
 
 const configPath = resolve("src/data/next-show-config.json");
 const generatedPath = resolve("src/data/next-show.generated.json");
+const posterPath = resolve("src/data/next-show.poster.webp");
 
 const isoDate = (date: Date): string => date.toISOString().slice(0, 10);
 
@@ -178,8 +180,22 @@ const main = async () => {
     result = staleFallback(previous);
   }
 
+  await refreshNextShowPoster({
+    path: posterPath,
+    origin: new URL(config.endpoint).origin,
+    posterUrl:
+      result.status === NEXT_SHOW.upcomingStatus
+        ? result.show.posterUrl
+        : undefined,
+    previousPosterUrl:
+      previous?.status === NEXT_SHOW.upcomingStatus
+        ? previous.show.posterUrl
+        : undefined,
+    headers: requestHeaders,
+  });
+
   if (previous && isSameResult(previous, result)) {
-    console.log("[next-show] no change; skipping write.");
+    console.log("[next-show] no metadata change; skipping JSON write.");
     return;
   }
 

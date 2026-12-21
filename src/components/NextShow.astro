@@ -1,5 +1,6 @@
 ---
 import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
 import { Icon } from "astro-icon/components";
 import rawResult from "../data/next-show.generated.json";
 import { NEXT_SHOW } from "../lib/constants";
@@ -10,6 +11,16 @@ const result = rawResult as NextShowResult;
 
 const upcoming =
   result.status === NEXT_SHOW.upcomingStatus ? result.show : undefined;
+const posters = import.meta.glob<ImageMetadata>(
+  "../data/next-show.poster.webp",
+  {
+    eager: true,
+    import: "default",
+  },
+);
+const poster = upcoming?.posterUrl
+  ? posters["../data/next-show.poster.webp"]
+  : undefined;
 const cueLabel =
   upcoming?.matchedBy === "guest" ? NEXT_SHOW.guestLabel : NEXT_SHOW.showLabel;
 ---
@@ -40,12 +51,14 @@ const cueLabel =
       <span class="next-show-match-badge">{cueLabel}</span>
     </header>
     <div class="next-show-body">
-      {result.show.posterUrl && (
+      {poster && (
         <Image
-          src={result.show.posterUrl}
+          src={poster}
           alt={NEXT_SHOW.posterAlt}
-          height="512"
-          width="512"
+          format="webp"
+          width={Math.min(448, poster.width)}
+          widths={[224, 320, 448, 640, 896].filter((width) => width <= poster.width)}
+          sizes="(min-width: 920px) 18rem, (min-width: 500px) min(30vw, 14rem), calc(100vw - 4rem)"
           class="next-show-poster"
           loading="lazy"
         />
