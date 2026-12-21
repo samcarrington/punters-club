@@ -62,4 +62,3 @@
   margin-inline: calc(50% - 50vw);
   padding-inline: max(var(--space-md), calc(50vw - var(--content-half-width)));
 }
-

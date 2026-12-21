@@ -8,7 +8,12 @@ type Props = {
   | (HTMLAttributes<"button"> & { href?: never })
 );
 
-const { variant = "primary", href, class: className, ...attributes } = Astro.props;
+const {
+  variant = "primary",
+  href,
+  class: className,
+  ...attributes
+} = Astro.props;
 ---
 
 {href !== undefined ? (

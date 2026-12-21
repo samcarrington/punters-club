@@ -7,7 +7,12 @@ type Props = HTMLAttributes<"div"> & {
   flush?: boolean;
 };
 
-const { as: Tag = "div", className, flush = false, ...attributes } = Astro.props;
+const {
+  as: Tag = "div",
+  className,
+  flush = false,
+  ...attributes
+} = Astro.props;
 ---
 
 <Tag {...attributes} class:list={["panel", { "panel-flush": flush }, className]}>
@@ -15,6 +20,8 @@ const { as: Tag = "div", className, flush = false, ...attributes } = Astro.props
 </Tag>
 
 <style>
+  @layer reset, base, primitives;
+
   @layer primitives {
     .panel {
       padding: var(--space-md);

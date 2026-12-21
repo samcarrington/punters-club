@@ -16,6 +16,9 @@ test("unlayered component styles override more specific primitives", async ({
   await expect(heading).not.toHaveCSS("font-size", "13px");
   await page.addStyleTag({ content: "h2 { font-size: 13px; }" });
   await expect(heading).toHaveCSS("font-size", "13px");
+  const button = page.getByRole("link", { name: "Play latest show" });
+  await page.addStyleTag({ content: ".btn { color: rgb(1, 2, 3); }" });
+  await expect(button).toHaveCSS("color", "rgb(1, 2, 3)");
 });
 
 test("reduced motion overrides even unlayered important declarations", async ({

@@ -124,23 +124,24 @@ Worth doing as low-risk, incremental hygiene. The return comes from fewer split,
 src/styles/
   tokens.css        # unlayered custom properties
   base.css          # @layer reset, base: box-sizing, reduced motion, html/body, a, h1–h3, main
-  primitives.css    # imported into @layer primitives: .btn*, .panel*, .band, .sr-only, .link-external
+  primitives.css    # imported into @layer primitives: .band, .sr-only, .link-external, and shared artwork/nav styles
   index.css         # @layer order declaration + @imports above (single entry)
 src/layouts/PuntersLayout.astro   # imports styles/index.css once (pages stop importing CSS)
 src/components/*.astro             # each owns its own <style> block
 ```
 
-Optionally, turn the most repeated primitives into components and keep their styles scoped:
+Repeated primitives that now have components with scoped styles:
 
 | Component | Replaces | Current call sites |
 | --- | --- | --- |
 | `Button.astro` (`variant="primary" \| "secondary"`, `href?`) | `class="btn btn-*"` | AppHeader, HomeHero (×2), CookieConsent (×2), `[slug]` |
+| `Panel.astro` (`as="div" \| "section"`, `flush?`, `className?`) | `class="panel panel-flush"` | Tracklist and homepage sections |
 | `ExternalLink.astro` | `link-external` + sr-only "(opens in new tab)" + `gridicons:external` icon | LatestShow, NextShow, ShowArchive, PlaylistGrid |
 | `GenrePill.astro` / `GenreList.astro` | `.archive-genre-pill` markup + cross-component override | ShowArchive, `shows/index` |
 | `Tracklist.astro` | tracklist markup + CSS | `shows/[slug]` |
 | `ArchiveIndexItem.astro` | archive index row | `shows/index` |
 
-If `.btn` stays a global class rather than becoming a component, it remains in `primitives.css`. Both options work. Pick one and apply it consistently.
+`Button` and `Panel` own their scoped styles in the `primitives` layer; they preserve the existing classes and forward HTML attributes. `Button` renders an anchor when given `href`, and a button otherwise. Each declares layer order before its rules because Astro may emit component CSS before the entry stylesheet.
 
 ### 4.2 Cascade layers
 
