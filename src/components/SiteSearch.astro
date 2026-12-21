@@ -9,7 +9,7 @@ import { SITE } from "../lib/constants";
   data-endpoint={SITE.trackSearchEndpoint}
 >
   <button
-    class="site-search-trigger"
+    class="site-search-trigger nav-control"
     type="button"
     aria-haspopup="dialog"
     aria-controls="site-search-dialog"
@@ -489,6 +489,24 @@ import { SITE } from "../lib/constants";
 </script>
 
 <style>
+  .site-search-trigger-label {
+    display: none;
+  }
+
+  @media (min-width: 769px) {
+    .site-search-trigger {
+      padding-inline: var(--space-sm);
+    }
+
+    .site-search-trigger-label {
+      display: inline;
+    }
+
+    .site-search-trigger-mobile-label {
+      display: none;
+    }
+  }
+
   .site-search-dialog {
     width: 100%;
     max-width: none;
