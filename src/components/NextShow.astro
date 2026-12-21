@@ -60,7 +60,7 @@ const cueLabel =
           widths={[224, 320, 448, 640, 896].filter((width) => width <= poster.width)}
           sizes="(min-width: 920px) 18rem, (min-width: 500px) min(30vw, 14rem), calc(100vw - 4rem)"
           class="next-show-poster"
-          loading="lazy"
+          priority
         />
       )}
 
