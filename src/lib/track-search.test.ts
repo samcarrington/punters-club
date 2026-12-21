@@ -36,6 +36,10 @@ describe("normalizeSearchText", () => {
   it("normalizes case, diacritics, and whitespace", () => {
     expect(normalizeSearchText("  Sísý   EY ")).toBe("sisy ey");
   });
+
+  it("normalizes typographic apostrophes for matching", () => {
+    expect(normalizeSearchText("We‘ve we’ve weʼve")).toBe("we've we've we've");
+  });
 });
 
 describe("buildTrackSearchIndex", () => {
@@ -63,6 +67,81 @@ describe("buildTrackSearchIndex", () => {
     expect(buildTrackSearchIndex(shows)).not.toContainEqual(
       expect.objectContaining({ artist: "Hidden" }),
     );
+  });
+
+  it("groups apostrophe variants while keeping the first display text and distinct tracks", () => {
+    const index = buildTrackSearchIndex([
+      {
+        title: "First show",
+        url: "https://example.com/first",
+        slug: "first",
+        tracklist: [
+          {
+            artist: "Fred again..",
+            title: "Marea (we’ve lost dancing)",
+            position: 7,
+          },
+          {
+            artist: "Fred again..",
+            title: "Marea (we’ve lost dancing)",
+            position: 7,
+          },
+        ],
+      },
+      {
+        title: "Second show",
+        url: "https://example.com/second",
+        slug: "second",
+        tracklist: [
+          {
+            artist: "Fred again..",
+            title: "Marea (we've lost dancing)",
+            position: 13,
+          },
+          {
+            artist: "Another artist",
+            title: "Marea (we've lost dancing)",
+            position: 14,
+          },
+        ],
+      },
+    ]);
+
+    expect(index).toHaveLength(2);
+    const track = index.find((entry) => entry.artist === "Fred again..");
+    expect(track).toEqual({
+      artist: "Fred again..",
+      title: "Marea (we’ve lost dancing)",
+      appearances: [
+        { showTitle: "First show", showPath: "/shows/first/", position: 7 },
+        { showTitle: "Second show", showPath: "/shows/second/", position: 13 },
+      ],
+    });
+    expect(searchTrackIndex(index, "we've lost dancing")).toContainEqual(track);
+    expect(searchTrackIndex(index, "we’ve lost dancing")).toContainEqual(track);
+  });
+
+  it("normalizes artist apostrophes without removing them", () => {
+    const index = buildTrackSearchIndex([
+      {
+        title: "Show",
+        url: "https://example.com/show",
+        slug: "show",
+        tracklist: [
+          { artist: "D’Artist", title: "Song", position: 1 },
+          { artist: "D'Artist", title: "Song", position: 2 },
+          { artist: "Dartist", title: "Song", position: 3 },
+        ],
+      },
+    ]);
+
+    expect(index).toHaveLength(2);
+    expect(
+      index.find((entry) => entry.artist === "D’Artist")?.appearances,
+    ).toHaveLength(2);
+    expect(
+      index.find((entry) => entry.artist === "Dartist")?.appearances,
+    ).toHaveLength(1);
   });
 });
 
