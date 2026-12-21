@@ -4,15 +4,41 @@ import { type Show, widgetUrl } from "../lib/mixcloud";
 export interface Props {
   show: Show;
   variant?: "mini" | "classic";
+  transparent?: boolean;
 }
 
-const { show, variant = "mini" } = Astro.props;
+const { show, variant = "mini", transparent = false } = Astro.props;
 ---
 
 <iframe
-  class:list={["mixcloud-widget", `mixcloud-widget-${variant}`]}
+  class:list={[
+    "mixcloud-widget",
+    `mixcloud-widget-${variant}`,
+    { "mixcloud-widget--transparent": transparent },
+  ]}
   src={widgetUrl(show.url, variant)}
   title={`Mixcloud player for ${show.title}`}
   loading="lazy"
   allow="autoplay"
 ></iframe>
+
+<style>
+  .mixcloud-widget {
+    width: 100%;
+    height: 3.75rem;
+    border: 0;
+    border-radius: var(--radius-sm);
+    background: var(--color-paper-3);
+  }
+
+  .mixcloud-widget--transparent {
+    background: transparent;
+  }
+
+  .mixcloud-widget-classic {
+    height: auto;
+    aspect-ratio: 3 / 2;
+    max-height: 24rem;
+    min-height: 5.25rem;
+  }
+</style>

@@ -63,14 +63,98 @@ const { playlists } = Astro.props;
 </div>
 
 <style>
+  .playlist-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-rows: auto;
+    align-items: stretch;
+    gap: var(--space-md);
+  }
+
+  .playlist-card {
+    border: var(--rule-thin) solid var(--color-rule);
+    border-radius: var(--radius-md);
+    padding: var(--space-md);
+    background: var(--color-paper-3);
+    display: grid;
+    grid-template-columns: 2.5rem minmax(0, 1fr);
+    grid-template-rows: subgrid;
+    grid-row: 1 / -1;
+    align-items: start;
+    gap: var(--space-sm);
+    height: 100%;
+  }
+
+  .link-external-full {
+    display: grid;
+    grid-row: span 3;
+    grid-template-rows: subgrid;
+    text-decoration: none;
+  }
+
+  .playlist-card-body {
+    display: contents;
+  }
+
+  .playlist-card h3 {
+    align-self: start;
+    grid-column: 2;
+    grid-row: 1;
+    font-size: var(--text-xl);
+  }
+
+  .playlist-card p {
+    align-self: start;
+    grid-column: 2;
+    grid-row: 2;
+    margin: 0;
+    color: var(--color-ink-muted);
+  }
+
+  .playlist-card :where(.poster-placeholder) {
+    grid-column: 1;
+    grid-row: 1 / 4;
+  }
+
   .playlist-card-body__cta-text {
     display: flex;
     align-items: center;
     gap: var(--space-2xs);
+    align-self: end;
+    grid-column: 2;
+    grid-row: 3;
   }
 
-  .link-external-full { text-decoration: none; }
   .link-external-full:hover .playlist-card-body__cta-text {
     text-decoration: underline;
+  }
+
+  .playlist-grid a:hover .playlist-card {
+    border-color: var(--color-accent);
+  }
+
+  @media (min-width: 376px) {
+    .playlist-card {
+      grid-template-columns: 3rem minmax(0, 1fr);
+      gap: var(--space-md);
+    }
+  }
+
+  @media (min-width: 415px) {
+    .playlist-card {
+      grid-template-columns: 5rem minmax(0, 1fr);
+    }
+  }
+
+  @media (min-width: 769px) {
+    .playlist-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 920px) {
+    .playlist-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
   }
 </style>
