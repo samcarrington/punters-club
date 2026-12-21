@@ -4,6 +4,7 @@ import { Image } from "astro:assets";
 import { Icon } from "astro-icon/components";
 import { SHOW_ARCHIVE, SITE } from "../lib/constants";
 import type { Show } from "../lib/mixcloud";
+import GenrePill from "./GenrePill.astro";
 
 export interface Props {
   shows: Show[];
@@ -26,7 +27,7 @@ const hasOverflowShows = shows.length > visibleShowCount;
         <span class="archive-item-title">{show.title}</span>
         {show.tags && show.tags.length > 0 && (
           <span class="archive-genre-list" aria-label="Genres">
-            {show.tags.map((tag) => <span class="archive-genre-pill">{tag.name}</span>)}
+            {show.tags.map((tag) => <GenrePill>{tag.name}</GenrePill>)}
           </span>
         )}
       </span>
@@ -55,3 +56,112 @@ const hasOverflowShows = shows.length > visibleShowCount;
     });
   });
 </script>
+
+<style>
+  .archive-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-sm);
+  }
+
+  .poster-sm {
+    width: 2rem;
+    height: 2rem;
+    border-radius: calc(var(--radius-sm) - 2px);
+  }
+
+  .archive-show-link,
+  .archive-profile-link,
+  .archive-more-button {
+    border: var(--rule-thin) solid var(--color-rule);
+    border-radius: var(--radius-sm);
+    padding: var(--space-sm);
+    text-decoration: none;
+    background: var(--color-paper-3);
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-sm);
+  }
+
+  .archive-show-link,
+  .archive-profile-link {
+    font-size: var(--text-xs);
+  }
+
+  .archive-more-button {
+    grid-column: 1 / -1;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-accent);
+    cursor: pointer;
+    font: inherit;
+    font-weight: var(--font-weight-semibold);
+  }
+
+  .archive-show-copy {
+    display: grid;
+    flex: 1;
+    gap: var(--space-xs);
+    min-width: 0;
+  }
+
+  .archive-item-title {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 0;
+    font-weight: var(--font-weight-semibold);
+  }
+
+  .archive-genre-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: calc(var(--space-xs) / 2);
+  }
+
+  :global(.has-js) [data-show-archive-extra],
+  :global(.has-js) [data-show-archive-profile-hidden] {
+    display: none;
+  }
+
+  .archive-more-button[hidden] {
+    display: none;
+  }
+
+  .archive-show-link:hover,
+  .archive-profile-link:hover,
+  .archive-more-button:hover {
+    border-color: var(--color-accent);
+  }
+
+  .archive-profile-link {
+    grid-column: 1 / -1;
+    justify-content: space-between;
+  }
+
+  .archive-profile-link:hover,
+  .archive-more-button:hover {
+    background: color-mix(
+      in oklch,
+      var(--color-accent-alt) 14%,
+      var(--color-paper-2)
+    );
+  }
+
+  .archive-more-button:hover {
+    border-color: var(--color-accent-alt);
+  }
+
+  @media (min-width: 415px) {
+    .archive-show-link,
+    .archive-profile-link {
+      font-size: var(--text-md);
+    }
+  }
+
+  @media (min-width: 769px) {
+    .archive-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>

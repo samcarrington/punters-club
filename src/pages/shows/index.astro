@@ -1,5 +1,6 @@
 ---
 import { Image } from "astro:assets";
+import GenrePill from "../../components/GenrePill.astro";
 import generatedShowsData from "../../data/shows.generated.json";
 import PuntersLayout from "../../layouts/PuntersLayout.astro";
 import { RADIO_WATERS, SITE } from "../../lib/constants";
@@ -85,7 +86,7 @@ const getSortDate = (value?: string) => {
 
               {show.tags && show.tags.length > 0 && (
                 <div class="archive-index-tags" aria-label="Genres">
-                  {show.tags.map((tag) => <span class="archive-genre-pill">{tag.name}</span>)}
+                  {show.tags.map((tag) => <GenrePill variant="index">{tag.name}</GenrePill>)}
                 </div>
               )}
             </div>

@@ -1,0 +1,26 @@
+---
+interface Props {
+  variant?: "default" | "index";
+}
+
+const { variant = "default" } = Astro.props;
+---
+
+<span class:list={["archive-genre-pill", { "archive-genre-pill--index": variant === "index" }]}><slot /></span>
+
+<style>
+  .archive-genre-pill {
+    border: var(--rule-thin) solid
+      color-mix(in oklch, var(--color-accent) 36%, transparent);
+    border-radius: 999px;
+    color: var(--color-ink-muted);
+    font-size: var(--text-xs);
+    line-height: 1;
+    padding: 0.2rem 0.45rem;
+  }
+
+  .archive-genre-pill--index {
+    font-size: 0.7rem;
+    background: var(--color-paper-3);
+  }
+</style>
