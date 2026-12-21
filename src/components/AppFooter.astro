@@ -17,3 +17,78 @@ import { RADIO_WATERS, SITE } from "../lib/constants";
     <span class="sr-only">{RADIO_WATERS.name} website (opens in new tab)</span>
   </a>
 </footer>
+
+<style>
+  .pre-footer {
+    padding-block: var(--space-3xl) var(--space-3xl);
+    background: var(--color-paper-3);
+    border-top: var(--rule-thin) solid var(--color-rule);
+    display: grid;
+    gap: var(--space-xl);
+  }
+
+  @media (min-width: 920px) {
+    .pre-footer {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+      align-items: start;
+      gap: var(--space-4xl);
+    }
+  }
+
+  .pre-footer h2 {
+    font-size: var(--text-3xl);
+    margin-bottom: var(--space-md);
+    letter-spacing: -0.02em;
+  }
+
+  .about-copy {
+    color: var(--color-ink-muted);
+    font-size: var(--text-lg);
+  }
+
+  .about-copy p {
+    max-width: 65ch;
+    margin: 0;
+  }
+
+  .about-copy p + p {
+    margin-top: var(--space-md);
+  }
+
+  .site-footer {
+    padding-block: var(--space-lg) var(--space-lg);
+    background: var(--color-rule);
+    color: var(--color-ink-muted);
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+  }
+
+  .site-footer p {
+    margin: 0;
+    min-height: 2.75rem;
+    display: flex;
+    align-items: center;
+  }
+
+  .radio-waters-logo-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+  }
+
+  .radio-waters-logo-link img {
+    display: block;
+    width: clamp(4.5rem, 5vw, 8rem);
+    height: auto;
+  }
+
+  @media (min-width: 769px) {
+    .site-footer {
+      flex-direction: row;
+    }
+  }
+</style>
