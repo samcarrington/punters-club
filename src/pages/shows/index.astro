@@ -1,6 +1,5 @@
 ---
-import { Image } from "astro:assets";
-import GenrePill from "../../components/GenrePill.astro";
+import ArchiveIndexItem from "../../components/ArchiveIndexItem.astro";
 import generatedShowsData from "../../data/shows.generated.json";
 import PuntersLayout from "../../layouts/PuntersLayout.astro";
 import { RADIO_WATERS, SITE } from "../../lib/constants";
@@ -22,20 +21,6 @@ const canonicalUrl = new URL(
   Astro.site?.toString() ?? SITE.url,
 ).toString();
 const jsonLd = buildShowListStructuredData(shows, { pageUrl: canonicalUrl });
-
-const formatDate = (value?: string) =>
-  value
-    ? new Date(value).toLocaleDateString("en-GB", {
-        year: "numeric",
-        month: "long",
-        day: "numeric",
-      })
-    : "Date unavailable";
-
-const getSortDate = (value?: string) => {
-  const time = value ? Date.parse(value) : Number.NaN;
-  return Number.isFinite(time) ? String(time) : "";
-};
 ---
 
 <PuntersLayout
@@ -70,43 +55,7 @@ const getSortDate = (value?: string) => {
     </div>
 
     <div class="archive-index-list" id="shows-container">
-      {shows.map((show) => {
-        const description = show.description?.trim();
-        return (
-          <a class="archive-index-item show-item" href={`${SITE.showsPath}${show.slug}/`} data-date={getSortDate(show.publishedAt)} data-listens={show.playCount ?? ""} data-tiebreak={show.slug ?? show.url ?? show.title}>
-            {show.artwork ? (
-              <Image class="archive-index-artwork" src={show.artwork} alt={show.title} width="400" height="400" loading="lazy" />
-            ) : (
-              <div class="archive-index-artwork" aria-hidden="true"></div>
-            )}
-
-            <div class="archive-index-body">
-              <h2 class="archive-index-title">{show.title}</h2>
-              {description && <div class="archive-index-desc">{description}</div>}
-
-              {show.tags && show.tags.length > 0 && (
-                <div class="archive-index-tags" aria-label="Genres">
-                  {show.tags.map((tag) => <GenrePill variant="index">{tag.name}</GenrePill>)}
-                </div>
-              )}
-            </div>
-
-            <div class="archive-index-meta">
-              <div class="archive-index-meta-col">
-                <span class="archive-index-meta-val">{formatDate(show.publishedAt)}&nbsp;</span>
-                <span class="archive-index-meta-label">Published</span>
-              </div>
-
-              {show.playCount !== undefined && (
-                <div class="archive-index-meta-col">
-                  <span class="archive-index-meta-val">{show.playCount}&nbsp;</span>
-                  <span class="archive-index-meta-label">Listens</span>
-                </div>
-              )}
-            </div>
-          </a>
-        );
-      })}
+      {shows.map((show) => <ArchiveIndexItem show={show} />)}
     </div>
   </div>
 
@@ -152,3 +101,126 @@ const getSortDate = (value?: string) => {
   }
   </script>
 </PuntersLayout>
+
+<style>
+  /* --- Hallmark: Archive Redesign --- */
+
+  .archive-masthead {
+    padding-block: var(--space-4xl) var(--space-3xl);
+    border-bottom: var(--rule-thick) solid var(--color-rule);
+    display: grid;
+    gap: var(--space-xl);
+  }
+
+  .archive-masthead h1 {
+    font-size: clamp(var(--text-3xl), 8vw, var(--text-4xl));
+    letter-spacing: -0.02em;
+    color: var(--color-ink);
+    line-height: 1.1;
+    max-width: 15ch;
+  }
+
+  .archive-masthead-copy {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-lg);
+    font-size: var(--text-lg);
+    color: var(--color-ink-muted);
+  }
+
+  .archive-masthead-copy p {
+    margin-block-start: 0;
+    margin-block-end: 0;
+    padding: 0;
+  }
+
+  @media (min-width: 769px) {
+    .archive-masthead {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+      align-items: start;
+    }
+  }
+
+  .archive-toolbar {
+    padding-block: var(--space-md);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--space-md);
+    border-bottom: var(--rule-thin) solid var(--color-rule);
+    background: color-mix(in oklch, var(--color-paper) 95%, transparent);
+    backdrop-filter: blur(12px) saturate(140%);
+  }
+
+  @media (min-width: 769px) {
+    .archive-toolbar {
+      position: sticky;
+      top: calc(var(--space-md) + 4rem);
+      z-index: 9;
+    }
+  }
+
+  .archive-count {
+    font-size: var(--text-sm);
+    color: var(--color-ink-muted);
+    font-family: var(--font-display), sans-serif;
+    font-weight: var(--font-weight-semibold);
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+  }
+
+  .archive-sort-group {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    font-size: var(--text-sm);
+  }
+
+  .archive-sort-group::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    top: 50%;
+    width: 0.6rem;
+    height: 0.6rem;
+    border-right: var(--rule-thin) solid currentColor;
+    border-bottom: var(--rule-thin) solid currentColor;
+    transform: translateY(-70%) rotate(45deg);
+    color: var(--color-accent);
+    pointer-events: none;
+  }
+
+  .archive-sort-label {
+    color: var(--color-ink-muted);
+  }
+
+  .archive-sort-select {
+    appearance: none;
+    background: transparent;
+    border: none;
+    border-bottom: var(--rule-thin) dashed var(--color-accent);
+    color: var(--color-accent);
+    font-family: inherit;
+    font-size: inherit;
+    font-weight: var(--font-weight-semibold);
+    padding: 0 1.25rem 0 0;
+    cursor: pointer;
+    outline: none;
+    transition:
+      color var(--dur-fast) var(--ease-out),
+      border-color var(--dur-fast) var(--ease-out);
+  }
+
+  .archive-sort-select:hover,
+  .archive-sort-select:focus-visible {
+    color: var(--color-accent-alt);
+    border-bottom-style: solid;
+  }
+
+  .archive-index-list {
+    display: flex;
+    flex-direction: column;
+  }
+</style>
