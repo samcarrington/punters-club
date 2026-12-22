@@ -14,7 +14,10 @@ const {
 } = Astro.props;
 ---
 
-<Tag {...attributes} class:list={["panel", { "panel-flush": flush }, className]}>
+<Tag
+  {...attributes}
+  class:list={["panel", { "panel-flush": flush }, className]}
+>
   <slot />
 </Tag>
 
@@ -43,7 +46,7 @@ const {
 
     @media (min-width: 376px) {
       .panel {
-        padding: var(--space-2xl) var(--space-xl);
+        padding: var(--space-xl);
       }
 
       .panel-flush {

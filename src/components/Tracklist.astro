@@ -9,29 +9,32 @@ interface Props {
 const { tracks } = Astro.props;
 ---
 
-<Panel class="show-detail-tracklist">
-  <h2>Tracklist</h2>
+<Panel class="show-detail-tracklist tracklist">
+  <h2 class="tracklist__title">Tracklist</h2>
   {tracks && tracks.length > 0 ? (
-    <ul class="tracklist-list">
+    <ul class="tracklist__list">
       {tracks.map((track) => (
-        <li class="tracklist-item">
-          <span class="track-position">{track.position}</span>
-          <span class="track-info">
-            <span class="track-title">{track.title}</span>
-            <span class="track-artist">{track.artist}</span>
+        <li class="tracklist__item track">
+          <span class="track__position">{track.position}</span>
+          <span class="track__info">
+            <span class="track__title">{track.title}</span>
+            <span class="track__artist">{track.artist}</span>
           </span>
         </li>
       ))}
     </ul>
   ) : (
-    <div class="tracklist-empty">
-      <p>No tracklist available for this show (yet). Dive in and enjoy the surprise!</p>
+    <div class="tracklist__empty">
+      <p>
+        No tracklist available for this show (yet). Dive in and enjoy the
+        surprise!
+      </p>
     </div>
   )}
 </Panel>
 
 <style>
-  .tracklist-list {
+  .tracklist__list {
     list-style: none;
     padding: 0;
     margin: 0;
@@ -40,7 +43,7 @@ const { tracks } = Astro.props;
     gap: var(--space-sm);
   }
 
-  .tracklist-item {
+  .tracklist__item {
     display: flex;
     gap: var(--space-md);
     padding: var(--space-sm);
@@ -50,11 +53,11 @@ const { tracks } = Astro.props;
     transition: border-color var(--dur-fast) var(--ease-out);
   }
 
-  .tracklist-item:hover {
+  .tracklist__item:hover {
     border-color: color-mix(in oklch, var(--color-rule) 50%, transparent);
   }
 
-  .track-position {
+  .track__position {
     font-family: var(--font-display), sans-serif;
     font-weight: var(--font-weight-title);
     font-size: var(--text-2xl);
@@ -63,22 +66,22 @@ const { tracks } = Astro.props;
     text-align: right;
   }
 
-  .track-info {
+  .track__info {
     display: flex;
     flex-direction: column;
   }
 
-  .track-title {
+  .track__title {
     font-weight: var(--font-weight-semibold);
     color: var(--color-ink);
   }
 
-  .track-artist {
+  .track__artist {
     color: var(--color-ink-muted);
     font-size: var(--text-sm);
   }
 
-  .tracklist-empty {
+  .tracklist__empty {
     padding: var(--space-xl);
     text-align: center;
     border: 1px dashed var(--color-rule);
