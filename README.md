@@ -2,35 +2,43 @@
 
 [![Live Site](https://img.shields.io/badge/live-thepunters.club-CB6D43?logo=firefox&logoColor=white)](https://www.thepunters.club)
 [![Deploy Status](https://deploy-badge.vercel.app/?url=https://www.thepunters.club&name=vercel&logo=vercel)](https://vercel.com/samcarrington-8470s-projects/punters-club/)
-[![Astro](https://img.shields.io/badge/Astro-7.4.13-881ABD?logo=astro&logoColor=white)](https://astro.build)
+[![Astro](https://img.shields.io/badge/Astro-static-881ABD?logo=astro&logoColor=white)](https://astro.build)
 [![Node](https://img.shields.io/badge/Node-%3E%3D22.12-5FA04E?logo=nodedotjs&logoColor=white)](https://nodejs.org/)
-[![pnpm](https://img.shields.io/badge/pnpm-12.21.0-F69220?logo=pnpm&logoColor=white)](https://pnpm.io/)
 
-Static Astro site for The Punters' Club on Radio Waters: latest Mixcloud show, archive links, and playlist offshoots.
+Static Astro site for The Punters' Club on Radio Waters: listen to the latest Mixcloud show, check when the next show airs, browse the archive, search past tracklists, and find related playlists.
 
 ## Requirements
 
 - Node `>=22.12.0`
-- pnpm (this repo uses `pnpm-lock.yaml`)
+- pnpm (use the version pinned in [`package.json`](package.json))
 
-## Commands
+## Quick start
 
 ```sh
-pnpm install
-pnpm run dev       # local Astro dev server
-pnpm run build     # astro build only - does not call any third-party APIs
-pnpm run preview   # preview the built static site
-pnpm run lint      # check formatting, lint rules, and import order (Biome)
-pnpm run lint:fix  # apply safe fixes for the above
-pnpm run typecheck # tsc --noEmit --runExternalCode (includes .astro files)
-pnpm run test      # Vitest, including hero animation lifecycle tests
+pnpm install --frozen-lockfile
+pnpm run dev
 ```
 
-For the homepage hero's keyboard, motion, fallback and rendering checks:
+You can develop and build the site from the committed data without running enrichment.
+
+## Checks and commands
+
+| Command | Purpose |
+| --- | --- |
+| `pnpm run build` | Build the static site to `dist/` without fetching live metadata. |
+| `pnpm run preview` | Serve the built site locally. |
+| `pnpm run lint` | Check formatting, lint rules and import order with Biome. |
+| `pnpm run lint:fix` | Apply safe Biome fixes. |
+| `pnpm run typecheck` | Typecheck TypeScript and `.astro` files. |
+| `pnpm run test` | Run the Vitest suite. |
+
+Run the local browser suite with Playwright, or use `pnpm run test:hero` for the
+homepage hero's keyboard, motion, fallback and rendering checks. Playwright
+builds and serves the production output locally.
 
 ```sh
 pnpm exec playwright install chromium # once per Playwright version
-pnpm run test:hero                    # builds and serves the site locally
+pnpm exec playwright test
 ```
 
 The visual baseline contains only the shader, not changing show data. After
@@ -70,8 +78,9 @@ pnpm run enrich    # runs enrich:shows, enrich:playlists, enrich:next-show in se
 
 Homepage ordering is defined in `src/pages/index.astro` using the shared `sortShows` helper from `src/lib/shows.ts`.
 
-## Project notes
+## Project layout and contributing
 
-- Main source lives under `src/` (`astro.config.mjs` sets `srcDir: './src'`).
-- Brand and design constraints live in `PRODUCT.md`.
-- Agent-specific repo guidance lives in `AGENTS.md`.
+- [`src/pages/`](src/pages/) contains routes and static endpoints. Track search filters a [prerendered index](docs/decisions/001-static-track-search.md) in the browser; it does not need a runtime API.
+- [`src/components/`](src/components/) owns reusable markup and scoped styles. [`src/styles/`](src/styles/) contains shared tokens, base styles and primitives.
+- [`scripts/`](scripts/) contains metadata refresh and verification tools. [`vercel.json`](vercel.json) pins the production install, build and output settings.
+- Read [`PRODUCT.md`](PRODUCT.md) for design and accessibility goals, [`AGENTS.md`](AGENTS.md) for repository conventions, and [Copilot instructions](.github/copilot-instructions.md) for practical guidance on changing the site.
