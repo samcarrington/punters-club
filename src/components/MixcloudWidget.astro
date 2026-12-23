@@ -1,13 +1,20 @@
 ---
 import { type Show, widgetUrl } from "../lib/mixcloud";
+import type { MixcloudPlayerLocation } from "../lib/mixcloud-analytics";
 
 export interface Props {
   show: Show;
+  playerLocation: MixcloudPlayerLocation;
   variant?: "mini" | "classic";
   transparent?: boolean;
 }
 
-const { show, variant = "mini", transparent = false } = Astro.props;
+const {
+  show,
+  playerLocation,
+  variant = "mini",
+  transparent = false,
+} = Astro.props;
 ---
 
 <iframe
@@ -20,7 +27,113 @@ const { show, variant = "mini", transparent = false } = Astro.props;
   title={`Mixcloud player for ${show.title}`}
   loading="lazy"
   allow="autoplay"
+  data-mixcloud-widget
+  data-show-slug={show.slug}
+  data-player-location={playerLocation}
 ></iframe>
+
+<script>
+  import type { AnalyticsEvent } from "../lib/cookie-consent";
+  import {
+    createShowPlaybackEvent,
+    MIXCLOUD_GET_API_MESSAGE,
+    MIXCLOUD_WIDGET_ORIGIN,
+    type MixcloudPlayerLocation,
+    nextPlaybackTransition,
+    type PlaybackState,
+    parseMixcloudWidgetMessage,
+  } from "../lib/mixcloud-analytics";
+
+  type AnalyticsWindow = Window & {
+    puntersAnalytics?: { track: (event: AnalyticsEvent) => void };
+  };
+
+  type PlayerState = {
+    iframe: HTMLIFrameElement;
+    showSlug: string;
+    playerLocation: MixcloudPlayerLocation;
+    playback: PlaybackState;
+    positionSeconds?: number;
+    durationSeconds?: number;
+  };
+
+  const players = Array.from(
+    document.querySelectorAll<HTMLIFrameElement>("iframe[data-mixcloud-widget]"),
+  ).flatMap((iframe): PlayerState[] => {
+    const showSlug = iframe.dataset.showSlug;
+    const playerLocation = iframe.dataset.playerLocation as
+      | MixcloudPlayerLocation
+      | undefined;
+    if (!showSlug || !playerLocation) return [];
+    return [{ iframe, showSlug, playerLocation, playback: "idle" }];
+  });
+
+  const requestApi = (player: PlayerState) => {
+    try {
+      player.iframe.contentWindow?.postMessage(
+        MIXCLOUD_GET_API_MESSAGE,
+        MIXCLOUD_WIDGET_ORIGIN,
+      );
+    } catch {
+      // Ignore: the widget may not have navigated to its origin yet.
+    }
+  };
+
+  const track = (event: AnalyticsEvent) => {
+    try {
+      (window as AnalyticsWindow).puntersAnalytics?.track(event);
+    } catch {
+      // Analytics failures must never affect playback.
+    }
+  };
+
+  if (players.length > 0) {
+    window.addEventListener("message", (messageEvent) => {
+      if (messageEvent.origin !== MIXCLOUD_WIDGET_ORIGIN) return;
+
+      const player = players.find(
+        ({ iframe }) => iframe.contentWindow === messageEvent.source,
+      );
+      if (!player) return;
+
+      const message = parseMixcloudWidgetMessage(messageEvent.data);
+      if (!message) return;
+
+      if (message.type === "ready") {
+        requestApi(player);
+        return;
+      }
+
+      if (message.eventName === "progress") {
+        const [position, duration] = message.args;
+        if (typeof position === "number") player.positionSeconds = position;
+        if (typeof duration === "number") player.durationSeconds = duration;
+        return;
+      }
+
+      const transition = nextPlaybackTransition(
+        player.playback,
+        message.eventName,
+      );
+      if (!transition) return;
+
+      player.playback = transition.next;
+      track(
+        createShowPlaybackEvent({
+          action: transition.action,
+          showSlug: player.showSlug,
+          playerLocation: player.playerLocation,
+          positionSeconds: player.positionSeconds,
+          durationSeconds: player.durationSeconds,
+        }),
+      );
+    });
+
+    for (const player of players) {
+      player.iframe.addEventListener("load", () => requestApi(player));
+    }
+  }
+</script>
 
 <style>
   .mixcloud-widget {
