@@ -16,7 +16,7 @@ const { show } = Astro.props;
       <h3 class="feature-card-title">{show.title}</h3>
       <p class="feature-card-desc">{show.description || 'Latest Mixcloud broadcast.'}</p>
     </div>
-    <MixcloudWidget show={show} />
+    <MixcloudWidget show={show} playerLocation="latest_show" />
     <ExternalLink href={show.url}>Open on Mixcloud</ExternalLink>
   </div>
 </article>
