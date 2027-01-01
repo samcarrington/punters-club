@@ -1,11 +1,12 @@
 {
     "schema_version": 2,
-    "commit": "92d0d5220424a7d28dc48e237e6577da302a7556",
-    "indexed_at": "2026-10-13T11:37:14Z",
+    "commit": "7514b2624054e003330e869696b2b9c6d4dd067a",
+    "indexed_at": "2026-12-22T17:08:49Z",
     "project": "punters-club",
-    "nodes": 860,
-    "edges": 1606,
-    "original_size": 4456448,
-    "compressed_size": 456984,
-    "compression_level": 9
+    "nodes": 1336,
+    "edges": 2207,
+    "original_size": 6356992,
+    "compressed_size": 868821,
+    "compression_level": 3,
+    "reconcile_basis": "git-clean-head"
 }
