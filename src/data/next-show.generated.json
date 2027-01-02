@@ -1,14 +1,14 @@
 {
   "status": "upcoming",
   "show": {
-    "title": "The Punters’ Club NYE 2026",
-    "slug": "the-punters-club-nye-2026",
-    "url": "https://www.radiowaters.co.uk/show/the-punters-club-nye-2026/",
-    "startsAtUtc": "2026-12-31T20:00:00.000Z",
-    "endsAtUtc": "2026-12-31T22:00:00.000Z",
+    "title": "The Punters’ Club",
+    "slug": "the-punters-club",
+    "url": "https://www.radiowaters.co.uk/show/the-punters-club/",
+    "startsAtUtc": "2027-01-30T19:00:00.000Z",
+    "endsAtUtc": "2027-01-30T21:00:00.000Z",
     "timezone": "Europe/London",
-    "description": "Getting on the air to warm up to the coming of the new year. Once more round the disco ball, folks.",
-    "posterUrl": "https://www.radiowaters.co.uk/wp-content/uploads/saturday-punters-sq.jpg",
+    "description": "Shake off the grey fug, wriggle out of the January blues. Join us at the discotheque for some glitter, and reach for the lasers.",
+    "posterUrl": "https://www.radiowaters.co.uk/wp-content/uploads/sam_kel_512_.jpg",
     "matchedBy": "title"
   },
   "source": "tribe/events/v1"
